@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#05030a"/>
+  <title id="pageTitle">telo.recomiendoo — Gianna Staricco</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script>
+    // ══════════════════════════════════════════════════
+    // CREDENCIALES SUPABASE — HARDCODEADAS (no se modifican desde el panel admin)
+    // Para cambiarlas editá estas 3 líneas directamente en el HTML
+    // ══════════════════════════════════════════════════
+    const SUPABASE_URL = 'https://TU-PROYECTO.supabase.co';
+    const SUPABASE_ANON_KEY = 'TU-ANON-KEY';
+    const ADMIN_PASSWORD = 'telo2025';
+  </script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05030a;--bg2:#090611;--surface:#110d1a;--card:#160d1e;
+  --red:#b8092a;--red2:#7a061b;--rose:#d63a62;--gold:#c9a050;
+  --text:#ede4f0;--muted:#7a6080;--muted2:#a08898;
+  --border:rgba(180,10,42,0.13);--border2:rgba(255,255,255,0.05);
+  --font-serif:'Cormorant Garamond',serif;--font-sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;background:#05030a}
+body{background:#05030a;color:var(--text);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;min-height:100vh}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.35}
+
+/* NAV */
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);background:rgba(5,3,10,0.94);border-bottom:1px solid var(--border)}
+.top-logo{font-family:var(--font-serif);font-size:1.3rem;font-weight:400;font-style:italic;color:var(--text);text-decoration:none;cursor:pointer}
+.top-logo em{color:var(--rose);font-style:normal}
+.top-right{display:flex;align-items:center;gap:0.75rem}
+.top-ig{display:flex;align-items:center;gap:0.45rem;background:linear-gradient(135deg,var(--red),var(--rose));color:#fff;padding:0.42rem 1rem;border-radius:100px;font-size:0.64rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:opacity 0.2s,transform 0.2s}
+.top-ig:hover{opacity:0.85;transform:translateY(-1px)}
+.admin-lock-btn{background:transparent;border:1px solid rgba(255,255,255,0.07);color:var(--muted);padding:0.42rem 0.75rem;border-radius:100px;font-size:0.62rem;cursor:pointer;transition:all 0.2s;font-family:var(--font-sans)}
+.admin-lock-btn:hover{border-color:var(--rose);color:var(--rose)}
+.admin-lock-btn.active{background:rgba(184,9,42,0.15);border-color:var(--red);color:var(--rose)}
+.tab-nav{position:fixed;top:54px;left:0;right:0;z-index:199;backdrop-filter:blur(20px);background:rgba(5,3,10,0.91);border-bottom:1px solid var(--border);display:flex;align-items:stretch;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex-shrink:0;padding:0.85rem 1.5rem;font-family:var(--font-sans);font-size:0.63rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;position:relative;transition:color 0.25s;white-space:nowrap}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:1.5rem;right:1.5rem;height:1.5px;background:linear-gradient(90deg,var(--red),var(--rose));transform:scaleX(0);transition:transform 0.3s ease;transform-origin:left}
+.tab-btn:hover{color:var(--muted2)}
+.tab-btn.active{color:var(--text)}
+.tab-btn.active::after{transform:scaleX(1)}
+
+/* PANELS */
+.panel{display:none;padding:6.5rem 2.5rem 5rem;max-width:1080px;margin:0 auto}
+@keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHARED COMPONENTS */
+.eyebrow{display:inline-flex;align-items:center;gap:0.65rem;font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--rose);margin-bottom:1.1rem}
+.eyebrow::before,.eyebrow::after{content:'';width:18px;height:1px;background:var(--rose);opacity:0.4}
+h2{font-family:var(--font-serif);font-size:clamp(1.9rem,4.5vw,3.1rem);font-weight:300;line-height:1.05;letter-spacing:-0.01em;margin-bottom:1.2rem}
+h2 em{font-style:italic;color:var(--rose)}
+.prose{color:var(--muted2);line-height:1.8;font-size:0.86rem}
+.btn-primary{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;padding:0.78rem 1.7rem;font-family:var(--font-sans);font-size:0.67rem;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none;transition:opacity 0.2s,transform 0.2s;box-shadow:0 0 26px rgba(184,9,42,0.16);display:inline-flex;align-items:center;gap:0.45rem}
+.btn-primary:hover{opacity:0.85;transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.08);padding:0.78rem 1.7rem;font-family:var(--font-sans);font-size:0.67rem;font-weight:400;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;border-radius:2px;text-decoration:none;transition:border-color 0.2s,color 0.2s;display:inline-flex;align-items:center;gap:0.45rem}
+.btn-ghost:hover{border-color:var(--rose);color:var(--rose)}
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:0.8rem 0;background:var(--bg2);margin:2.5rem -2.5rem}
+.marquee-track{display:flex;gap:2rem;width:max-content;animation:marquee 32s linear infinite}
+.marquee-item{white-space:nowrap;font-family:var(--font-serif);font-size:0.88rem;font-style:italic;letter-spacing:0.1em;color:var(--muted);display:flex;align-items:center;gap:2rem}
+.marquee-item::after{content:'◆';color:var(--red);font-style:normal;font-size:0.38rem;opacity:0.55}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.panel-footer{border-top:1px solid var(--border);margin-top:4rem;padding-top:1.8rem;display:flex;justify-content:space-between;align-items:center}
+.panel-footer p,.panel-footer span{font-size:0.66rem;color:var(--muted)}
+.panel-footer em{color:var(--rose);font-style:normal}
+.wa-btn{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;width:46px;height:46px;background:linear-gradient(135deg,var(--red),var(--red2));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.15rem;box-shadow:0 4px 18px rgba(184,9,42,.35);text-decoration:none;transition:transform .2s}
+.wa-btn:hover{transform:scale(1.1)}
+
+/* INICIO */
+.hero-wrap{display:grid;grid-template-columns:1.1fr 0.9fr;gap:4rem;align-items:center;min-height:calc(100vh - 115px)}
+.hero-title{font-family:var(--font-serif);font-size:clamp(2.6rem,5.5vw,5rem);line-height:0.96;font-weight:300;letter-spacing:-0.02em;margin-bottom:1.3rem}
+.hero-title .outline{-webkit-text-stroke:1px rgba(237,228,240,0.16);color:transparent;display:block;font-weight:600}
+.hero-title .accent{font-style:italic;color:var(--rose);display:block}
+.hero-title .main{color:var(--text);display:block}
+.hero-sub{font-family:var(--font-serif);font-size:0.97rem;font-style:italic;color:var(--muted2);line-height:1.75;margin-bottom:2rem;max-width:430px}
+.hero-btns{display:flex;gap:0.65rem;flex-wrap:wrap}
+.pills{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1.6rem}
+.pill{font-size:0.58rem;letter-spacing:0.09em;text-transform:uppercase;padding:0.28rem 0.72rem;border:1px solid var(--border);border-radius:100px;color:var(--muted2);transition:all 0.2s}
+.pill:hover{border-color:rgba(184,9,42,0.4);color:var(--rose)}
+.hero-card{background:var(--card);border:1px solid var(--border);position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--rose),transparent);z-index:2}
+.hero-visual{width:100%;aspect-ratio:3/4;background:var(--surface);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hv-bg{position:absolute;inset:0;background:linear-gradient(160deg,#12071a 0%,#2e0e20 55%,#0d0515 100%)}
+.hv-glow{position:absolute;width:260px;height:260px;background:radial-gradient(circle,rgba(184,9,42,0.2) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%)}
+.hv-lbl{position:relative;z-index:1;font-family:var(--font-serif);font-size:4.5rem;color:rgba(184,9,42,0.09);font-style:italic}
+.hero-photo{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hero-card-info{padding:1.4rem 1.7rem}
+.hero-handle{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--rose);margin-bottom:0.22rem}
+.hero-tagline{font-size:0.69rem;color:var(--muted);line-height:1.5}
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.8rem}
+.stat-box{background:var(--bg2);padding:1.3rem 1rem;text-align:center}
+.stat-n{font-family:var(--font-serif);font-size:2rem;font-weight:300;color:var(--rose);line-height:1}
+.stat-l{font-size:0.58rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--muted);margin-top:0.28rem}
+.sobre-grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:3rem;margin-top:3rem;align-items:start}
+.sobre-text p{color:var(--muted2);line-height:1.85;font-size:0.85rem;margin-bottom:0.85rem}
+.dato-list{display:flex;flex-direction:column;gap:0.7rem}
+.dato{display:flex;align-items:flex-start;gap:0.85rem;padding:1rem 1.1rem;border:1px solid var(--border2);background:var(--card);transition:border-color 0.2s}
+.dato:hover{border-color:var(--border)}
+.dato-icon{font-size:0.95rem;flex-shrink:0;opacity:0.7;margin-top:0.05rem}
+.dato-title{font-size:0.72rem;font-weight:500;margin-bottom:0.13rem}
+.dato-sub{font-size:0.67rem;color:var(--muted);line-height:1.4}
+
+/* PORTFOLIO */
+.port-intro{font-family:var(--font-serif);font-style:italic;font-size:1rem;color:var(--muted2);line-height:1.7;margin-bottom:2rem;padding-left:1rem;border-left:2px solid var(--red)}
+.hoteles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.hotel-card{background:var(--card);overflow:hidden;position:relative;transition:transform 0.3s;cursor:default}
+.hotel-card.wide{grid-column:span 2}
+.hotel-visual{width:100%;aspect-ratio:4/3;background:var(--surface);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hotel-card.wide .hotel-visual{aspect-ratio:16/7}
+.hotel-img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 0.5s}
+.hotel-card:hover .hotel-img{transform:scale(1.03)}
+.hotel-gallery-wrap{position:absolute;inset:0;overflow:hidden}
+.hv2-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,3,10,0.9) 0%,transparent 60%)}
+.hotel-badge{position:absolute;top:0.75rem;left:0.75rem;z-index:3;font-size:0.55rem;letter-spacing:0.09em;text-transform:uppercase;padding:0.2rem 0.55rem;border-radius:100px;font-weight:500}
+.b-collab{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff}
+.b-organic{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);color:var(--muted2)}
+.hotel-body{padding:1.1rem 1.3rem}
+.hotel-zona{font-size:0.57rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);margin-bottom:0.28rem}
+.hotel-name{font-family:var(--font-serif);font-size:1.15rem;font-weight:400;line-height:1.2;margin-bottom:0.4rem}
+.hotel-card.wide .hotel-name{font-size:1.45rem}
+.hotel-tags{display:flex;flex-wrap:wrap;gap:0.28rem;margin-bottom:0.7rem}
+.hotel-tag{font-size:0.55rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.16rem 0.48rem;border:1px solid var(--border);border-radius:100px;color:var(--muted)}
+.hotel-foot{display:flex;justify-content:space-between;align-items:center;padding-top:0.7rem;border-top:1px solid var(--border2);gap:0.4rem;flex-wrap:wrap}
+.hotel-cta{font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose);text-decoration:none;cursor:pointer;transition:opacity 0.2s}
+.hotel-cta:hover{opacity:0.65}
+.hotel-note{font-family:var(--font-serif);font-style:italic;font-size:0.82rem;color:var(--muted)}
+/* WhatsApp button en card hotel */
+.hotel-wa{display:inline-flex;align-items:center;gap:0.28rem;font-size:0.56rem;letter-spacing:0.07em;text-transform:uppercase;padding:0.22rem 0.55rem;background:rgba(37,211,102,0.08);border:1px solid rgba(37,211,102,0.18);color:#25d366;border-radius:100px;text-decoration:none;transition:all 0.2s;white-space:nowrap}
+.hotel-wa:hover{background:rgba(37,211,102,0.18);border-color:rgba(37,211,102,0.38)}
+/* Galería de imágenes hotel */
+.hotel-gallery{position:absolute;inset:0;display:flex;transition:transform 0.4s ease}
+.hotel-gallery-slide{flex-shrink:0;width:100%;height:100%;position:relative;overflow:hidden}
+.hotel-gallery-slide img{width:100%;height:100%;object-fit:cover}
+.hotel-gallery-nav{position:absolute;bottom:0.5rem;left:50%;transform:translateX(-50%);display:flex;gap:0.3rem;z-index:4}
+.gallery-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:background 0.2s;border:none;padding:0}
+.gallery-dot.active{background:rgba(255,255,255,0.9)}
+.gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:4;background:rgba(5,3,10,0.45);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.75);width:24px;height:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.7rem;border-radius:50%;transition:all 0.2s}
+.gallery-arrow:hover{background:rgba(184,9,42,0.55);border-color:rgba(184,9,42,0.5);color:#fff}
+.gallery-arrow.left{left:0.45rem}
+.gallery-arrow.right{right:0.45rem}
+.hotel-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(155deg,#130918,#371020)}
+.skeleton{background:linear-gradient(90deg,var(--surface) 25%,var(--card) 50%,var(--surface) 75%);background-size:400% 100%;animation:shimmer 1.6s infinite}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+/* Multi-image gallery upload */
+.gallery-upload-wrap{border:2px dashed rgba(184,9,42,0.2);background:var(--bg);padding:1rem;margin-bottom:0.6rem}
+.gallery-upload-drop{position:relative;padding:1rem;text-align:center;cursor:pointer}
+.gallery-upload-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.gallery-upload-drop p{font-size:0.68rem;color:var(--muted);margin-top:0.3rem}
+.gallery-thumbs{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.6rem}
+.gallery-thumb-item{position:relative;width:72px;height:72px;border:1px solid var(--border2);overflow:hidden;flex-shrink:0}
+.gallery-thumb-item img{width:100%;height:100%;object-fit:cover}
+.gallery-thumb-del{position:absolute;top:2px;right:2px;background:rgba(5,3,10,0.8);color:var(--rose);border:none;width:16px;height:16px;display:flex;align-items:center;justify-content:center;font-size:0.55rem;cursor:pointer;border-radius:50%;line-height:1}
+.gallery-thumb-del:hover{background:var(--red);color:#fff}
+.gallery-main-label{font-size:0.5rem;position:absolute;bottom:2px;left:0;right:0;text-align:center;background:rgba(184,9,42,0.75);color:#fff;letter-spacing:0.04em;text-transform:uppercase;padding:1px 0}
+/* Tabs manager */
+.tab-manage-row{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem;background:var(--bg);border:1px solid var(--border2);padding:0.6rem 0.8rem;cursor:grab;user-select:none;transition:border-color 0.2s}
+.tab-manage-row:hover{border-color:rgba(184,9,42,0.25)}
+.tab-manage-row.dragging{opacity:0.4;cursor:grabbing}
+.tab-manage-row.drag-over{border-color:var(--rose);background:rgba(184,9,42,0.05)}
+.tab-drag-handle{color:var(--muted);font-size:0.7rem;width:16px;flex-shrink:0;opacity:0.5}
+.tab-manage-id{font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;width:80px;flex-shrink:0}
+.tab-manage-actions{margin-left:auto;display:flex;align-items:center;gap:0.5rem}
+.tab-del-btn{background:transparent;border:1px solid rgba(184,9,42,0.15);color:rgba(214,58,98,0.5);padding:0.2rem 0.5rem;font-size:0.55rem;cursor:pointer;border-radius:2px;font-family:var(--font-sans);transition:all 0.2s}
+.tab-del-btn:hover{background:rgba(184,9,42,0.1);color:var(--rose)}
+.tab-add-custom{display:flex;gap:0.5rem;margin-top:0.6rem;align-items:center}
+.tab-add-custom input{flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:0.5rem 0.7rem;font-family:var(--font-sans);font-size:0.78rem;outline:none}
+.tab-add-custom input:focus{border-color:rgba(184,9,42,0.4)}
+/* Palette buttons */
+.palette-btn{display:inline-flex;align-items:center;gap:0.35rem;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:0.4rem 0.7rem;cursor:pointer;font-family:var(--font-sans);font-size:0.65rem;letter-spacing:.06em;text-transform:uppercase;transition:border-color .2s}
+.palette-btn:hover{border-color:var(--rose)}
+.pal-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+
+/* COLABORACIONES */
+.colab-hero{display:grid;grid-template-columns:1.15fr 1fr;gap:3.5rem;align-items:start;margin-bottom:3rem}
+.colab-box{background:var(--card);border:1px solid var(--border);padding:2.2rem;position:relative;overflow:hidden}
+.colab-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--rose),transparent)}
+.colab-box h3{font-family:var(--font-serif);font-size:1.6rem;font-weight:300;margin-bottom:0.9rem}
+.colab-box h3 em{font-style:italic;color:var(--rose)}
+.check-list{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-top:0.8rem}
+.check-list li{display:flex;align-items:flex-start;gap:0.65rem;font-size:0.8rem;color:var(--muted2);line-height:1.55}
+.check-list li::before{content:'';width:3.5px;height:3.5px;background:var(--rose);border-radius:50%;margin-top:0.55rem;flex-shrink:0}
+.colab-float{position:absolute;bottom:-0.9rem;right:-0.9rem;width:88px;height:88px;background:linear-gradient(135deg,var(--red),var(--red2));border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 35px rgba(184,9,42,.28)}
+.colab-float span:first-child{font-family:var(--font-serif);font-size:1.7rem;color:#fff;line-height:1}
+.colab-float span:last-child{font-size:0.48rem;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:0.06em;text-align:center;padding:0 0.4rem;margin-top:0.1rem}
+.steps{display:flex;flex-direction:column;gap:1.1rem}
+.step{display:flex;gap:1rem;align-items:flex-start}
+.step-n{font-family:var(--font-serif);font-size:1.9rem;font-weight:300;color:var(--red);opacity:0.28;line-height:1;width:30px;flex-shrink:0}
+.step h4{font-family:var(--font-serif);font-size:0.92rem;font-weight:400;margin-bottom:0.15rem}
+.step p{font-size:0.75rem;color:var(--muted);line-height:1.6}
+.testimonios{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-top:2.5rem}
+.test-card{background:var(--card);border:1px solid var(--border2);padding:1.1rem;position:relative;transition:border-color 0.2s}
+.test-card:hover{border-color:var(--border)}
+.test-card::before{content:'"';font-family:var(--font-serif);font-size:2.8rem;color:var(--red);opacity:0.09;position:absolute;top:0.2rem;left:0.6rem;line-height:1}
+.test-stars{color:#c9a050;font-size:0.68rem;margin-bottom:0.45rem}
+.test-txt{font-family:var(--font-serif);font-style:italic;font-size:0.82rem;color:var(--muted2);line-height:1.6;margin-bottom:0.65rem}
+.test-auth{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--rose)}
+
+/* MYSTERY */
+.mg-wrap{position:relative;overflow:hidden}
+.mg-glow{position:absolute;border-radius:50%;pointer-events:none;filter:blur(100px)}
+.mg-glow-1{width:520px;height:520px;background:radial-gradient(circle,rgba(184,9,42,0.14) 0%,transparent 70%);top:-60px;right:-70px}
+.mg-glow-2{width:280px;height:280px;background:radial-gradient(circle,rgba(100,6,22,0.09) 0%,transparent 70%);bottom:-50px;left:-40px}
+.mg-inner{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start;position:relative;z-index:1}
+.mg-title{font-family:var(--font-serif);font-size:clamp(2.8rem,6vw,5.5rem);font-weight:300;line-height:0.93;margin-bottom:1.5rem}
+.mg-title .w1{display:block;-webkit-text-stroke:1px rgba(237,228,240,0.12);color:transparent}
+.mg-title .w2{display:block;font-style:italic;color:var(--rose)}
+.mg-subtitle{font-family:var(--font-serif);font-size:0.98rem;font-style:italic;color:var(--text);line-height:1.6;margin-bottom:1.1rem;border-left:2px solid var(--red);padding-left:1rem}
+.mg-desc{font-size:0.81rem;color:var(--muted2);line-height:1.9;margin-bottom:1.5rem}
+.mg-scorecard{background:rgba(20,11,28,0.75);backdrop-filter:blur(20px);border:1px solid var(--border);overflow:hidden;position:relative;margin-bottom:1rem}
+.mg-scorecard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--rose),transparent)}
+.sc-header{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;border-bottom:1px solid var(--border)}
+.sc-live{display:inline-flex;align-items:center;gap:0.38rem;font-size:0.57rem;letter-spacing:0.17em;text-transform:uppercase;color:var(--rose);background:rgba(184,9,42,0.08);padding:0.18rem 0.55rem;border-radius:100px;border:1px solid rgba(184,9,42,0.18)}
+.sc-live::before{content:'';width:4.5px;height:4.5px;background:var(--rose);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.sc-id{font-size:0.58rem;letter-spacing:0.11em;text-transform:uppercase;color:var(--muted)}
+.sc-score-row{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem;border-bottom:1px solid var(--border)}
+.sc-lbl{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem}
+.sc-score{font-family:var(--font-serif);font-size:2.6rem;font-weight:300;line-height:1}
+.sc-score .big{color:var(--text)}
+.sc-score .sml{font-size:1.1rem;color:var(--muted)}
+.sc-stars{color:#c9a050;font-size:0.72rem;margin-top:0.12rem}
+.sc-bars{padding:1rem 1.4rem;display:flex;flex-direction:column;gap:0.55rem;border-bottom:1px solid var(--border)}
+.sc-row{display:flex;align-items:center;gap:0.65rem}
+.sc-bar-lbl{font-size:0.58rem;text-transform:uppercase;color:var(--muted);width:100px;flex-shrink:0;letter-spacing:0.04em}
+.sc-track{flex:1;height:2.5px;background:rgba(255,255,255,0.04);border-radius:100px;overflow:hidden}
+.sc-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--red),var(--rose))}
+.sc-val{font-size:0.58rem;color:var(--muted2);width:24px;text-align:right;flex-shrink:0}
+.sc-footer{padding:0.7rem 1.4rem;display:flex;gap:1.5rem}
+.sc-stat{text-align:center}
+.sc-stat-n{font-family:var(--font-serif);font-size:1.1rem;font-weight:300;color:var(--text)}
+.sc-stat-l{font-size:0.48rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.mg-tags-wrap{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem}
+.mg-tag{font-size:0.56rem;padding:0.22rem 0.6rem;border:1px solid var(--border);border-radius:100px;color:var(--muted);letter-spacing:0.06em}
+.mg-tag.active{border-color:rgba(184,9,42,0.35);color:var(--rose);background:rgba(184,9,42,0.06)}
+.mg-btns{display:flex;gap:0.65rem;flex-wrap:wrap}
+.mg-what{display:grid;grid-template-columns:repeat(2,1fr);gap:0.65rem;margin-top:2.5rem}
+.mg-item{background:var(--card);border:1px solid var(--border2);padding:1.1rem;transition:border-color 0.2s}
+.mg-item:hover{border-color:var(--border)}
+.mg-item h5{font-family:var(--font-serif);font-size:0.9rem;margin-bottom:0.35rem;font-weight:400}
+.mg-item p{font-size:0.73rem;color:var(--muted);line-height:1.6}
+
+/* REDES */
+.feeds-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.feed-example{background:var(--card);border:1px solid var(--border2);overflow:hidden}
+.feed-header{display:flex;align-items:center;gap:.65rem;padding:.7rem 1rem;border-bottom:1px solid var(--border2)}
+.feed-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--rose));display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0}
+.feed-handle{font-size:.72rem;font-weight:500;color:var(--text)}
+.feed-type{font-size:.58rem;color:var(--muted)}
+.feed-follow{margin-left:auto;font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);border:1px solid rgba(184,9,42,.3);padding:.18rem .55rem;border-radius:100px}
+.feed-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(255,255,255,.04)}
+.feed-cell{aspect-ratio:1/1;position:relative;overflow:hidden;cursor:pointer}
+.fc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,3,10,.7) 0%,transparent 55%);opacity:0;transition:opacity .25s}
+.feed-cell:hover .fc-ov{opacity:1}
+.fc-txt{position:absolute;bottom:.35rem;left:0;right:0;text-align:center;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);opacity:0;transition:opacity .25s;z-index:2}
+.feed-cell:hover .fc-txt{opacity:1}
+.fc-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border:1px solid rgba(255,255,255,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.45rem;color:rgba(255,255,255,.4);z-index:2;opacity:0;transition:opacity .25s}
+.feed-cell:hover .fc-play{opacity:1}
+.feed-stats{display:flex;justify-content:space-between;padding:.65rem 1rem;font-size:.6rem;color:var(--muted);border-top:1px solid var(--border2)}
+.fc-dark.fc1{background:linear-gradient(155deg,#1a0920,#3d1228)}.fc-dark.fc2{background:linear-gradient(140deg,#0f0718,#2a0e24)}.fc-dark.fc3{background:linear-gradient(160deg,#140a1e,#321430)}.fc-dark.fc4{background:linear-gradient(145deg,#0d0616,#220c20)}.fc-dark.fc5{background:linear-gradient(155deg,#180820,#3a1230)}.fc-dark.fc6{background:linear-gradient(140deg,#100818,#280e26)}.fc-dark.fc7{background:linear-gradient(160deg,#160a1e,#301230)}.fc-dark.fc8{background:linear-gradient(150deg,#0e0618,#200c22)}.fc-dark.fc9{background:linear-gradient(155deg,#1a0a22,#38102e)}
+.fc-warm.fc1{background:linear-gradient(155deg,#2a1208,#4a2010)}.fc-warm.fc2{background:linear-gradient(140deg,#200e06,#3c1c0e)}.fc-warm.fc3{background:linear-gradient(160deg,#2e1408,#4e2212)}.fc-warm.fc4{background:linear-gradient(145deg,#180a04,#321408)}.fc-warm.fc5{background:linear-gradient(155deg,#241006,#402010)}.fc-warm.fc6{background:linear-gradient(140deg,#1c0c04,#38160a)}.fc-warm.fc7{background:linear-gradient(160deg,#281208,#461e0e)}.fc-warm.fc8{background:linear-gradient(150deg,#200e06,#3a180c)}.fc-warm.fc9{background:linear-gradient(155deg,#2c1408,#4c2010)}
+.fc-modern.fc1{background:linear-gradient(155deg,#0a0e14,#141e2a)}.fc-modern.fc2{background:linear-gradient(140deg,#080c12,#101820)}.fc-modern.fc3{background:linear-gradient(160deg,#0c1018,#16202e)}.fc-modern.fc4{background:linear-gradient(145deg,#060a10,#0e161e)}.fc-modern.fc5{background:linear-gradient(155deg,#0a0e16,#12202c)}.fc-modern.fc6{background:linear-gradient(140deg,#080c14,#101a24)}.fc-modern.fc7{background:linear-gradient(160deg,#0c1018,#162030)}.fc-modern.fc8{background:linear-gradient(150deg,#080c12,#101c28)}.fc-modern.fc9{background:linear-gradient(155deg,#0a1016,#14202e)}
+
+/* CONTACTO */
+.contacto-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem}
+.c-opts{display:flex;flex-direction:column;gap:0.6rem}
+.c-opt{display:flex;align-items:center;gap:0.9rem;padding:0.9rem 1rem;border:1px solid var(--border2);background:var(--card);text-decoration:none;color:var(--text);transition:border-color 0.2s}
+.c-opt:hover{border-color:var(--border)}
+.c-opt-icon{font-size:1.1rem;width:32px;text-align:center;flex-shrink:0}
+.c-opt h4{font-family:var(--font-serif);font-size:0.9rem;font-weight:400;margin-bottom:0.08rem}
+.c-opt p{font-size:0.67rem;color:var(--muted)}
+.cform{display:flex;flex-direction:column;gap:0.9rem}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.fg{display:flex;flex-direction:column;gap:0.38rem}
+.fg label{font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg select,.fg textarea{background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:0.7rem 0.9rem;font-family:var(--font-sans);font-size:0.81rem;font-weight:300;outline:none;transition:border-color 0.2s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(184,9,42,0.35)}
+.fg textarea{resize:vertical;min-height:90px}
+.f-note{font-size:0.65rem;color:var(--muted);line-height:1.55}
+
+/* ═══════════ ADMIN PANEL ═══════════ */
+#panel-admin{max-width:1080px}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8rem;padding-bottom:1.2rem;border-bottom:1px solid var(--border)}
+.admin-topbar h3{font-family:var(--font-serif);font-size:1.7rem;font-weight:300}
+.admin-topbar h3 em{font-style:italic;color:var(--rose)}
+.admin-nav{display:flex;gap:0.35rem;margin-bottom:2rem;flex-wrap:wrap}
+.anav-btn{padding:0.5rem 1rem;font-size:0.6rem;letter-spacing:0.1em;text-transform:uppercase;background:transparent;border:1px solid var(--border2);color:var(--muted);cursor:pointer;transition:all 0.2s;font-family:var(--font-sans);border-radius:2px}
+.anav-btn.active,.anav-btn:hover{border-color:var(--rose);color:var(--rose);background:rgba(184,9,42,0.06)}
+.admin-sec{display:none}
+.admin-sec.active{display:block}
+
+/* Admin form elements */
+.aform{background:var(--card);border:1px solid var(--border);padding:1.6rem;margin-bottom:1.2rem}
+.aform-title{font-family:var(--font-serif);font-size:1.2rem;font-weight:300;margin-bottom:1.2rem;padding-bottom:0.7rem;border-bottom:1px solid var(--border2);color:var(--text)}
+.aform-title em{color:var(--rose);font-style:italic}
+.fg-admin{display:flex;flex-direction:column;gap:0.32rem;margin-bottom:0.8rem}
+.fg-admin label{font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:0.4rem}
+.fg-admin label span{font-size:0.55rem;color:var(--muted);text-transform:none;letter-spacing:0;opacity:0.7;font-style:italic}
+.fg-admin input,.fg-admin select,.fg-admin textarea{background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:0.6rem 0.8rem;font-family:var(--font-sans);font-size:0.8rem;font-weight:300;outline:none;transition:border-color 0.2s;width:100%}
+.fg-admin input:focus,.fg-admin select:focus,.fg-admin textarea:focus{border-color:rgba(184,9,42,0.4)}
+.fg-admin textarea{resize:vertical;min-height:75px}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem}
+.fgrid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem}
+.fgrid-full{grid-column:1/-1}
+.save-btn{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;border:none;padding:0.65rem 1.4rem;font-family:var(--font-sans);font-size:0.62rem;font-weight:500;letter-spacing:0.13em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:opacity 0.2s;display:inline-flex;align-items:center;gap:0.4rem}
+.save-btn:hover{opacity:0.85}
+.save-btn.sm{padding:0.45rem 0.9rem;font-size:0.58rem}
+.cancel-btn{background:transparent;color:var(--muted2);border:1px solid var(--border2);padding:0.65rem 1.1rem;font-family:var(--font-sans);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s}
+.cancel-btn:hover{border-color:var(--rose);color:var(--rose)}
+.del-btn{background:rgba(184,9,42,0.08);color:rgba(214,58,98,0.7);border:1px solid rgba(184,9,42,0.2);padding:0.45rem 0.85rem;font-family:var(--font-sans);font-size:0.58rem;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s}
+.del-btn:hover{background:rgba(184,9,42,0.18);color:var(--rose)}
+.form-actions{display:flex;gap:0.6rem;justify-content:flex-end;margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--border2)}
+
+/* Toggle */
+.tog-wrap{display:flex;align-items:center;gap:0.65rem;margin-bottom:0.8rem}
+.tog{width:36px;height:20px;background:var(--surface);border:1px solid var(--border2);border-radius:100px;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0}
+.tog.on{background:var(--red);border-color:var(--red)}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform 0.2s}
+.tog.on::after{transform:translateX(16px)}
+.tog-label{font-size:0.68rem;color:var(--muted2)}
+
+/* Repeatable list items */
+.rep-list{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.8rem}
+.rep-item{background:var(--bg);border:1px solid var(--border2);padding:0.9rem 1rem;display:flex;align-items:flex-start;gap:0.7rem;transition:border-color 0.2s}
+.rep-item:hover{border-color:var(--border)}
+.rep-item-body{flex:1;min-width:0}
+.rep-item-name{font-family:var(--font-serif);font-size:0.92rem;font-weight:400;color:var(--text);margin-bottom:0.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-item-sub{font-size:0.62rem;color:var(--muted)}
+.rep-item-actions{display:flex;gap:0.4rem;flex-shrink:0;margin-top:0.1rem}
+.rep-btn{padding:0.3rem 0.65rem;font-size:0.56rem;letter-spacing:0.07em;text-transform:uppercase;cursor:pointer;border-radius:2px;font-family:var(--font-sans)}
+.rep-edit{background:transparent;border:1px solid var(--border);color:var(--muted2);transition:all 0.2s}
+.rep-edit:hover{border-color:var(--rose);color:var(--rose)}
+.rep-del{background:transparent;border:1px solid rgba(184,9,42,0.15);color:rgba(214,58,98,0.5);transition:all 0.2s}
+.rep-del:hover{background:rgba(184,9,42,0.1);color:var(--rose)}
+.add-btn{display:flex;align-items:center;gap:0.5rem;padding:0.65rem 1rem;background:transparent;border:1px dashed rgba(184,9,42,0.25);color:var(--muted);font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:var(--font-sans);transition:all 0.2s;width:100%;justify-content:center}
+.add-btn:hover{border-color:rgba(184,9,42,0.5);color:var(--rose)}
+
+/* Image upload */
+.img-drop{border:2px dashed rgba(184,9,42,0.2);padding:1.4rem;text-align:center;cursor:pointer;transition:border-color 0.2s;background:var(--bg);position:relative}
+.img-drop:hover{border-color:rgba(184,9,42,0.45)}
+.img-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.img-drop p{font-size:0.68rem;color:var(--muted);margin-top:0.3rem}
+.img-thumb{max-width:100%;max-height:120px;object-fit:cover;margin-top:0.6rem;border:1px solid var(--border2)}
+.up-status{font-size:0.65rem;color:var(--muted2);margin-top:0.35rem;min-height:1em}
+
+/* Section hint */
+.sec-hint{font-size:0.7rem;color:var(--muted);line-height:1.65;background:rgba(255,255,255,0.02);border:1px solid var(--border2);padding:0.75rem 1rem;margin-bottom:1.2rem}
+.sec-hint strong{color:var(--muted2);font-weight:500}
+
+/* Modal */
+.modal-overlay{position:fixed;inset:0;background:rgba(5,3,10,0.93);backdrop-filter:blur(16px);z-index:1000;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.3s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal-box{background:var(--card);border:1px solid var(--border);padding:2.4rem;width:100%;max-width:380px;position:relative}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--red),var(--rose),transparent)}
+.modal-box h3{font-family:var(--font-serif);font-size:1.5rem;font-weight:300;margin-bottom:0.35rem}
+.modal-box h3 em{font-style:italic;color:var(--rose)}
+.modal-box p{font-size:0.72rem;color:var(--muted);margin-bottom:1.4rem}
+.modal-err{font-size:0.67rem;color:var(--rose);margin-top:0.4rem;min-height:1em}
+
+/* Toast */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--card);border:1px solid var(--border);padding:0.65rem 1.3rem;font-size:0.71rem;color:var(--text);z-index:2000;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:rgba(184,9,42,0.45);color:var(--rose)}
+.toast.err{border-color:rgba(255,100,100,0.4);color:#ff9090}
+
+/* Responsive */
+@media(max-width:768px){
+  .hero-wrap,.mg-inner,.sobre-grid,.colab-hero,.contacto-wrap{grid-template-columns:1fr}
+  .hoteles-grid{grid-template-columns:1fr 1fr}
+  .hotel-card.wide{grid-column:span 2}
+  .testimonios{grid-template-columns:1fr 1fr}
+  .feeds-wrap{grid-template-columns:1fr}
+  .fgrid2,.fgrid3{grid-template-columns:1fr}
+  .panel,.panel-admin{padding:6.5rem 1.2rem 5rem}
+  .top-nav{padding:1rem 1.2rem}
+}
+@media(max-width:480px){
+  .hoteles-grid{grid-template-columns:1fr}
+  .hotel-card.wide{grid-column:span 1}
+}
+html,body{background-color:#05030a !important}
+</style>
+</head>
+<body>
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <h3>Panel <em>Admin</em></h3>
+    <p>Ingresá la contraseña para acceder.</p>
+    <div class="fg-admin"><label>Contraseña</label><input type="password" id="adminPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"/></div>
+    <div class="modal-err" id="loginError"></div>
+    <div style="display:flex;gap:0.6rem;margin-top:1rem">
+      <button class="save-btn" onclick="doLogin()" style="flex:1;justify-content:center">Ingresar</button>
+      <button class="cancel-btn" onclick="closeLogin()">✕</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- TOP NAV -->
+<div class="top-nav">
+  <span class="top-logo" onclick="showTab('inicio')" id="navLogo">telo.<em>recomiendoo</em></span>
+  <div class="top-right">
+    <a class="top-ig" id="navSocialBtn" href="https://www.tiktok.com/@telo.recomiendoo" target="_blank">✦ @telo.recomiendoo</a>
+    <button class="admin-lock-btn" id="adminBtn" onclick="handleAdminBtn()">⚙</button>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav" id="tabNav"></nav>
+
+<!-- PANELS — todos ocultos, se renderizan desde JS -->
+<div class="panel" id="panel-inicio"></div>
+<div class="panel" id="panel-portfolio"></div>
+<div class="panel" id="panel-colaboraciones"></div>
+<div class="panel" id="panel-mystery"></div>
+<div class="panel" id="panel-redes"></div>
+<div class="panel" id="panel-contacto"></div>
+
+<!-- ADMIN PANEL -->
+<div class="panel" id="panel-admin" style="padding-top:6.5rem;max-width:1100px;margin:0 auto;padding-left:2.5rem;padding-right:2.5rem;padding-bottom:5rem">
+  <div class="admin-topbar">
+    <h3>Panel <em>Admin</em></h3>
+    <button class="cancel-btn" onclick="logoutAdmin()" style="font-size:0.6rem;padding:0.45rem 0.9rem">Cerrar sesión ✕</button>
+  </div>
+  <div class="admin-nav">
+    <button class="anav-btn active" onclick="showAdminSec('hoteles')">🏨 Hoteles</button>
+    <button class="anav-btn" onclick="showAdminSec('inicio')">🏠 Inicio</button>
+    <button class="anav-btn" onclick="showAdminSec('colaboraciones')">🤝 Colaboraciones</button>
+    <button class="anav-btn" onclick="showAdminSec('mystery')">🕵️ Mystery Guest</button>
+    <button class="anav-btn" onclick="showAdminSec('redes')">📱 Redes</button>
+    <button class="anav-btn" onclick="showAdminSec('contacto')">📩 Contacto</button>
+    <button class="anav-btn" onclick="showAdminSec('global')">⚙ Global</button>
+  </div>
+
+  <!-- HOTELES -->
+  <div class="admin-sec active" id="asec-hoteles">
+    <div class="aform">
+      <div class="aform-title">Hoteles en el portfolio</div>
+      <div id="hotelListAdmin" class="rep-list"><div style="color:var(--muted);font-size:0.8rem;padding:1rem">Cargando...</div></div>
+      <button class="add-btn" onclick="openHotelForm(null)">＋ Agregar hotel</button>
+    </div>
+    <!-- HOTEL FORM (inline) -->
+    <div class="aform" id="hotelForm" style="display:none">
+      <div class="aform-title" id="hotelFormTitle">Nuevo hotel</div>
+      <input type="hidden" id="hf-id"/>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Nombre *</label><input type="text" id="hf-nombre" placeholder="Hotel Kingdom"/></div>
+        <div class="fg-admin"><label>Zona / Ubicación *</label><input type="text" id="hf-zona" placeholder="📍 Castelar, Zona Oeste"/></div>
+        <div class="fg-admin"><label>Tipo de badge</label>
+          <select id="hf-badge-tipo"><option value="collab">Colaboración (rojo)</option><option value="organic">Visitado (neutro)</option></select>
+        </div>
+        <div class="fg-admin"><label>Texto del badge</label><input type="text" id="hf-badge-texto" placeholder="Colaboración"/></div>
+        <div class="fg-admin fgrid-full"><label>Tags <span>separados por coma</span></label><input type="text" id="hf-tags" placeholder="Jacuzzi, Sauna, Dúplex, Desayuno"/></div>
+        <div class="fg-admin"><label>Nota al pie</label><input type="text" id="hf-nota" placeholder="Visitado y reseñado"/></div>
+        <div class="fg-admin"><label>Link TikTok</label><input type="text" id="hf-tiktok" placeholder="https://www.tiktok.com/..."/></div>
+        <div class="fg-admin"><label>WhatsApp del hotel <span>solo números con código país, ej: 541153255461</span></label><input type="text" id="hf-whatsapp" placeholder="541153255461"/></div>
+        <div class="fg-admin"><label>Orden (número)</label><input type="number" id="hf-orden" value="0" min="0"/></div>
+        <div class="fg-admin fgrid-full">
+          <label>Imágenes <span>podés subir varias; la primera será la principal</span></label>
+          <div class="gallery-upload-wrap">
+            <div class="gallery-upload-drop">
+              <input type="file" id="hf-img-files" accept="image/*" multiple onchange="handleGalleryFiles(this)"/>
+              <div style="font-size:1.5rem">🖼</div><p>Clic o arrastrá una o más imágenes (JPG/PNG/WEBP)</p>
+            </div>
+            <div class="gallery-thumbs" id="galleryThumbs"></div>
+            <div class="up-status" id="hf-up-status"></div>
+          </div>
+          <div class="fg-admin" style="margin-top:0.5rem"><label>O URL directa <span>separadas por coma para múltiples imágenes</span></label><input type="text" id="hf-img-url" placeholder="https://... (o varias separadas por coma)"/></div>
+        </div>
+      </div>
+      <div class="tog-wrap"><div class="tog on" id="hf-t-visible" onclick="togSwitch('hf-t-visible','hf-visible')"></div><input type="hidden" id="hf-visible" value="true"/><span class="tog-label">Visible en el portfolio</span></div>
+      <div class="tog-wrap"><div class="tog" id="hf-t-dest" onclick="togSwitch('hf-t-dest','hf-dest')"></div><input type="hidden" id="hf-dest" value="false"/><span class="tog-label">Destacado (ocupa 2 columnas)</span></div>
+      <div class="form-actions"><button class="cancel-btn" onclick="closeHotelForm()">Cancelar</button><button class="save-btn" onclick="saveHotel()">Guardar hotel ✦</button></div>
+    </div>
+  </div>
+
+  <!-- INICIO -->
+  <div class="admin-sec" id="asec-inicio">
+    <div class="sec-hint">Editá el contenido de la página de <strong>Inicio</strong>: textos del hero, foto de perfil, estadísticas, solapas del nav, marquee y datos personales.</div>
+
+    <div class="aform">
+      <div class="aform-title">🔤 Nombre / logo en el nav</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Parte 1 del logo <span>antes del punto</span></label><input type="text" id="cfg-logo1" placeholder="telo"/></div>
+        <div class="fg-admin"><label>Parte 2 del logo <span>en rosa, después del punto</span></label><input type="text" id="cfg-logo2" placeholder="recomiendoo"/></div>
+      </div>
+      <div class="fg-admin"><label>Título del browser (pestaña)</label><input type="text" id="cfg-page-title" placeholder="telo.recomiendoo — Gianna Staricco"/></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('nav')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔗 Botón del nav (redes)</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Texto del botón</label><input type="text" id="cfg-nav-btn-text" placeholder="✦ @telo.recomiendoo"/></div>
+        <div class="fg-admin"><label>URL destino</label><input type="text" id="cfg-nav-btn-url" placeholder="https://www.tiktok.com/@telo.recomiendoo"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('navbtn')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📌 Solapas del menú — Gestión completa</div>
+      <div class="sec-hint">Arrastrá para reordenar. Renombrá las solapas. Ocultá las que no necesitás. Agregá solapas personalizadas con contenido libre.</div>
+      <div id="tabsEditor"></div>
+      <!-- Agregar solapa custom -->
+      <div style="margin-top:0.8rem;border-top:1px solid var(--border2);padding-top:0.8rem">
+        <div style="font-size:0.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:0.4rem">Agregar solapa personalizada</div>
+        <div class="tab-add-custom">
+          <input type="text" id="newTabLabel" placeholder="Nombre de la solapa (ej: Precios)"/>
+          <button class="save-btn" style="white-space:nowrap;padding:0.5rem 0.9rem" onclick="addCustomTab()">+ Agregar</button>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('tabs')">Guardar solapas ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🦸 Hero — Título principal</div>
+      <div class="fgrid3">
+        <div class="fg-admin"><label>Línea 1 <span>texto normal</span></label><input type="text" id="cfg-h1" placeholder="Experiencias"/></div>
+        <div class="fg-admin"><label>Línea 2 <span>en rosa itálica</span></label><input type="text" id="cfg-h2" placeholder="que se sienten"/></div>
+        <div class="fg-admin"><label>Línea 3 <span>contorno transparente</span></label><input type="text" id="cfg-h3" placeholder="Y SE RESERVAN"/></div>
+      </div>
+      <div class="fg-admin"><label>Subtítulo hero <span>texto en itálica debajo del título</span></label><textarea id="cfg-hero-sub" placeholder="Soy Gianna, licenciada en Hotelería..."></textarea></div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Etiqueta eyebrow <span>texto pequeño arriba</span></label><input type="text" id="cfg-hero-eyebrow" placeholder="Hotel Content Creator · Buenos Aires"/></div>
+        <div class="fg-admin"><label>Pills / tags <span>separadas por coma</span></label><input type="text" id="cfg-pills" placeholder="Manejo de redes, Colaboraciones, ..."/></div>
+      </div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Botón 1 — texto</label><input type="text" id="cfg-btn1-text" placeholder="Quiero colaborar →"/></div>
+        <div class="fg-admin"><label>Botón 1 — solapa destino</label>
+          <select id="cfg-btn1-tab"><option value="colaboraciones">Colaboraciones</option><option value="mystery">Mystery Guest</option><option value="redes">Redes</option><option value="contacto">Contacto</option><option value="portfolio">Portfolio</option></select>
+        </div>
+        <div class="fg-admin"><label>Botón 2 — texto</label><input type="text" id="cfg-btn2-text" placeholder="Mystery Guest"/></div>
+        <div class="fg-admin"><label>Botón 2 — solapa destino</label>
+          <select id="cfg-btn2-tab"><option value="mystery">Mystery Guest</option><option value="colaboraciones">Colaboraciones</option><option value="redes">Redes</option><option value="contacto">Contacto</option><option value="portfolio">Portfolio</option></select>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('hero')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🃏 Tarjeta del hero — Foto y datos</div>
+      <div class="fg-admin">
+        <label>Foto de perfil</label>
+        <div class="img-drop"><input type="file" id="cfg-foto-file" accept="image/*" onchange="previewImg(this,'cfg-foto-preview','cfg-foto-url')"/>
+          <div style="font-size:1.5rem">👤</div><p>Subir foto de perfil</p>
+          <img id="cfg-foto-preview" class="img-thumb" style="display:none;border-radius:4px"/>
+        </div>
+        <div class="up-status" id="cfg-foto-status"></div>
+      </div>
+      <div class="fg-admin"><label>O URL directa</label><input type="text" id="cfg-foto-url" placeholder="https://..."/></div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Handle (arriba de la tarjeta)</label><input type="text" id="cfg-handle" placeholder="@telo.recomiendoo"/></div>
+        <div class="fg-admin"><label>Tagline (debajo del handle)</label><input type="text" id="cfg-tagline" placeholder="Gianna Staricco · Hotel Content Creator"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('herocard')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📊 Estadísticas</div>
+      <div class="fgrid3">
+        <div class="fg-admin"><label>Número 1</label><input type="text" id="cfg-stat1-n" placeholder="20+"/></div>
+        <div class="fg-admin"><label>Número 2</label><input type="text" id="cfg-stat2-n" placeholder="15+"/></div>
+        <div class="fg-admin"><label>Número 3</label><input type="text" id="cfg-stat3-n" placeholder="55K"/></div>
+        <div class="fg-admin"><label>Label 1</label><input type="text" id="cfg-stat1-l" placeholder="Hoteles"/></div>
+        <div class="fg-admin"><label>Label 2</label><input type="text" id="cfg-stat2-l" placeholder="Reseñas"/></div>
+        <div class="fg-admin"><label>Label 3</label><input type="text" id="cfg-stat3-l" placeholder="Seguidores"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('stats')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📜 Marquee (banner de palabras)</div>
+      <div class="fg-admin"><label>Palabras del marquee <span>separadas por coma</span></label><input type="text" id="cfg-marquee" placeholder="Hotel Kingdom, Torres del Lago, Mystery Guest, ..."/></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('marquee')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">👤 Sección "Sobre mí"</div>
+      <div class="fg-admin"><label>Eyebrow</label><input type="text" id="cfg-sobre-eyebrow" placeholder="Sobre mí"/></div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Título parte 1</label><input type="text" id="cfg-sobre-h1" placeholder="Hola, soy"/></div>
+        <div class="fg-admin"><label>Título parte 2 <span>en rosa</span></label><input type="text" id="cfg-sobre-h2" placeholder="Gianna"/></div>
+      </div>
+      <div class="fg-admin"><label>Párrafo 1</label><textarea id="cfg-sobre-p1"></textarea></div>
+      <div class="fg-admin"><label>Párrafo 2</label><textarea id="cfg-sobre-p2"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('sobre')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🗂 Datos personales (tarjetas laterales)</div>
+      <div id="datosEditor"></div>
+      <button class="add-btn" onclick="addDatoRow()">＋ Agregar dato</button>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('datos')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📝 Intro del Portfolio <em>(texto introductorio)</em></div>
+      <div class="fg-admin"><label>Texto en itálica debajo del título de portfolio</label><textarea id="cfg-port-intro"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('portintro')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔗 WhatsApp flotante</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Número de WhatsApp</label><input type="text" id="cfg-wa" placeholder="5491153255461"/></div>
+        <div class="fg-admin"><label>Emoji / ícono del botón</label><input type="text" id="cfg-wa-icon" placeholder="💬"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('whatsapp')">Guardar ✦</button></div>
+    </div>
+  </div>
+
+  <!-- COLABORACIONES -->
+  <div class="admin-sec" id="asec-colaboraciones">
+    <div class="aform">
+      <div class="aform-title">🤝 Encabezado de la sección</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Eyebrow</label><input type="text" id="cfg-col-eyebrow" placeholder="Trabajemos juntos"/></div>
+        <div class="fg-admin"><label>Título parte 1</label><input type="text" id="cfg-col-h1" placeholder="¿Querés que"/></div>
+        <div class="fg-admin"><label>Título parte 2 <span>en rosa</span></label><input type="text" id="cfg-col-h2" placeholder="tu hotel"/></div>
+        <div class="fg-admin"><label>Título parte 3</label><input type="text" id="cfg-col-h3" placeholder="llegue a miles?"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('col-header')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📦 Caja de propuesta</div>
+      <div class="fg-admin"><label>Título de la caja</label><input type="text" id="cfg-col-box-title" placeholder="La propuesta ideal"/></div>
+      <div class="fg-admin"><label>Texto del globo circular <span>2 líneas separadas por |</span></label><input type="text" id="cfg-col-float" placeholder="✦|canje o fee"/></div>
+      <div class="fg-admin"><label>Ítems de la lista <span>uno por línea</span></label><textarea id="cfg-col-items" style="min-height:120px"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('col-box')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🪜 Pasos "Cómo funciona"</div>
+      <div id="stepsEditor"></div>
+      <button class="add-btn" onclick="addStepRow()">＋ Agregar paso</button>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('steps')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">💬 Testimonios</div>
+      <div id="testimEditor"></div>
+      <button class="add-btn" onclick="addTestimRow()">＋ Agregar testimonio</button>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('testimonios')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔘 CTA final (botón inferior)</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Texto del botón</label><input type="text" id="cfg-col-cta-text" placeholder="Quiero colaborar con mi hotel →"/></div>
+        <div class="fg-admin"><label>Solapa destino</label>
+          <select id="cfg-col-cta-tab"><option value="contacto">Contacto</option><option value="mystery">Mystery Guest</option><option value="redes">Redes</option></select>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('col-cta')">Guardar ✦</button></div>
+    </div>
+  </div>
+
+  <!-- MYSTERY GUEST -->
+  <div class="admin-sec" id="asec-mystery">
+    <div class="aform">
+      <div class="aform-title">🕵️ Encabezado Mystery Guest</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Eyebrow</label><input type="text" id="cfg-mg-eyebrow" placeholder="Auditoría encubierta"/></div>
+        <div class="fg-admin"><label>Título línea 1 <span>contorno transparente</span></label><input type="text" id="cfg-mg-t1" placeholder="MYSTERY"/></div>
+        <div class="fg-admin"><label>Título línea 2 <span>en rosa</span></label><input type="text" id="cfg-mg-t2" placeholder="Guest"/></div>
+      </div>
+      <div class="fg-admin"><label>Subtítulo <span>texto en cursiva con borde izquierdo</span></label><textarea id="cfg-mg-subtitle"></textarea></div>
+      <div class="fg-admin"><label>Descripción</label><textarea id="cfg-mg-desc"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('mg-header')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🏷 Tags de categorías</div>
+      <div class="fg-admin"><label>Tags activos (en rosa) <span>separados por coma</span></label><input type="text" id="cfg-mg-tags-active" placeholder="Check-in, Habitación, Servicio"/></div>
+      <div class="fg-admin"><label>Tags inactivos (gris) <span>separados por coma</span></label><input type="text" id="cfg-mg-tags-inactive" placeholder="Amenities, Ruido, Relación precio"/></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('mg-tags')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔘 Botones</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Botón 1 texto</label><input type="text" id="cfg-mg-btn1" placeholder="Quiero una auditoría →"/></div>
+        <div class="fg-admin"><label>Botón 1 destino</label>
+          <select id="cfg-mg-btn1-tab"><option value="contacto">Contacto</option><option value="colaboraciones">Colaboraciones</option></select>
+        </div>
+        <div class="fg-admin"><label>Botón 2 texto</label><input type="text" id="cfg-mg-btn2" placeholder="Ver colaboraciones"/></div>
+        <div class="fg-admin"><label>Botón 2 destino</label>
+          <select id="cfg-mg-btn2-tab"><option value="colaboraciones">Colaboraciones</option><option value="contacto">Contacto</option><option value="redes">Redes</option></select>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('mg-btns')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📋 Scorecard</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>ID / código</label><input type="text" id="cfg-sc-id" placeholder="MG-2025-047"/></div>
+        <div class="fg-admin"><label>Puntaje general</label><input type="text" id="cfg-sc-score" placeholder="8.7"/></div>
+        <div class="fg-admin"><label>Categoría</label><input type="text" id="cfg-sc-cat" placeholder="Boutique"/></div>
+        <div class="fg-admin"><label>Ubicación</label><input type="text" id="cfg-sc-loc" placeholder="Buenos Aires"/></div>
+      </div>
+      <div class="fg-admin"><label>Barras de puntaje <span>formato: Nombre:valor (ej: Limpieza:9.5), una por línea</span></label><textarea id="cfg-sc-bars" style="min-height:110px"></textarea></div>
+      <div class="fgrid3">
+        <div class="fg-admin"><label>Stat 1 número</label><input type="text" id="cfg-sc-s1n" placeholder="47"/></div>
+        <div class="fg-admin"><label>Stat 2 número</label><input type="text" id="cfg-sc-s2n" placeholder="98%"/></div>
+        <div class="fg-admin"><label>Stat 3 número</label><input type="text" id="cfg-sc-s3n" placeholder="72hs"/></div>
+        <div class="fg-admin"><label>Stat 1 label</label><input type="text" id="cfg-sc-s1l" placeholder="Auditorías"/></div>
+        <div class="fg-admin"><label>Stat 2 label</label><input type="text" id="cfg-sc-s2l" placeholder="Satisfacción"/></div>
+        <div class="fg-admin"><label>Stat 3 label</label><input type="text" id="cfg-sc-s3l" placeholder="Entrega"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('mg-scorecard')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📦 Tarjetas "Qué incluye"</div>
+      <div id="mgItemsEditor"></div>
+      <button class="add-btn" onclick="addMgItemRow()">＋ Agregar tarjeta</button>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('mg-items')">Guardar ✦</button></div>
+    </div>
+  </div>
+
+  <!-- REDES -->
+  <div class="admin-sec" id="asec-redes">
+    <div class="aform">
+      <div class="aform-title">📱 Encabezado de Redes</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Eyebrow</label><input type="text" id="cfg-red-eyebrow" placeholder="Manejo de redes"/></div>
+        <div class="fg-admin"><label>Título parte 1</label><input type="text" id="cfg-red-h1" placeholder="Tu hotel,"/></div>
+        <div class="fg-admin"><label>Título parte 2 <span>en rosa</span></label><input type="text" id="cfg-red-h2" placeholder="presente"/></div>
+        <div class="fg-admin"><label>Título parte 3</label><input type="text" id="cfg-red-h3" placeholder="todos los días"/></div>
+      </div>
+      <div class="fg-admin"><label>Subtítulo</label><textarea id="cfg-red-sub"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('redes-header')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📊 Ejemplos de feed (3 columnas)</div>
+      <div id="feedsEditor"></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('feeds')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔘 CTA final de Redes</div>
+      <div class="fg-admin"><label>Título</label><input type="text" id="cfg-red-cta-title" placeholder="¿Querés que maneje las redes de tu hotel?"/></div>
+      <div class="fg-admin"><label>Descripción</label><textarea id="cfg-red-cta-desc"></textarea></div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Texto del botón</label><input type="text" id="cfg-red-cta-btn" placeholder="Consultar precio →"/></div>
+        <div class="fg-admin"><label>Solapa destino</label>
+          <select id="cfg-red-cta-tab"><option value="contacto">Contacto</option><option value="colaboraciones">Colaboraciones</option></select>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('redes-cta')">Guardar ✦</button></div>
+    </div>
+  </div>
+
+  <!-- CONTACTO -->
+  <div class="admin-sec" id="asec-contacto">
+    <div class="aform">
+      <div class="aform-title">📩 Encabezado de Contacto</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Eyebrow</label><input type="text" id="cfg-ct-eyebrow" placeholder="Escribime"/></div>
+        <div class="fg-admin"><label>Título parte 1</label><input type="text" id="cfg-ct-h1" placeholder="Hablemos de"/></div>
+        <div class="fg-admin"><label>Título parte 2 <span>en rosa</span></label><input type="text" id="cfg-ct-h2" placeholder="tu hotel"/></div>
+      </div>
+      <div class="fg-admin"><label>Descripción</label><textarea id="cfg-ct-desc"></textarea></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('contacto-header')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📬 Canales de contacto</div>
+      <div id="contactosEditor"></div>
+      <button class="add-btn" onclick="addContactoRow()">＋ Agregar canal</button>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('contactos')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📋 Opciones del formulario <em>(dropdown "¿Qué necesitás?")</em></div>
+      <div class="fg-admin"><label>Opciones <span>una por línea</span></label><textarea id="cfg-form-opts" style="min-height:120px"></textarea></div>
+      <div class="fg-admin"><label>Nota debajo del formulario</label><input type="text" id="cfg-form-nota" placeholder="* Respondo en menos de 24hs..."/></div>
+      <div class="fg-admin"><label>Texto del botón enviar</label><input type="text" id="cfg-form-btn" placeholder="Enviar ✦"/></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('contacto-form')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">✉️ Acción del formulario</div>
+      <div class="sec-hint">El formulario por defecto muestra un mensaje de éxito. Podés configurar un email o un webhook (ej: Formspree, Make, Zapier) para recibir los envíos.</div>
+      <div class="fg-admin"><label>URL o email destino <span>dejar vacío para solo mostrar mensaje</span></label><input type="text" id="cfg-form-action" placeholder="https://formspree.io/f/xxxx o tu@email.com"/></div>
+      <div class="fg-admin"><label>Mensaje de éxito</label><input type="text" id="cfg-form-success" placeholder="¡Mensaje enviado! Te respondo pronto ✦"/></div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('contacto-action')">Guardar ✦</button></div>
+    </div>
+  </div>
+
+  <!-- GLOBAL -->
+  <div class="admin-sec" id="asec-global">
+    <div class="aform">
+      <div class="aform-title">🎨 Paleta de colores del sitio</div>
+      <div class="sec-hint">Elegí una paleta predefinida o personalizá los colores manualmente. El preview se actualiza en tiempo real.</div>
+      <!-- Paletas predefinidas -->
+      <div style="margin-bottom:1.2rem">
+        <div style="font-size:0.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:0.5rem">Paletas predefinidas</div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
+          <button class="palette-btn" onclick="applyPalette('#b8092a','#d63a62','#c9a050')" title="Burdó original">
+            <span class="pal-dot" style="background:#b8092a"></span><span class="pal-dot" style="background:#d63a62"></span><span class="pal-dot" style="background:#c9a050"></span>
+            <span>Burdó</span>
+          </button>
+          <button class="palette-btn" onclick="applyPalette('#6d28d9','#a855f7','#e2c94e')" title="Violeta premium">
+            <span class="pal-dot" style="background:#6d28d9"></span><span class="pal-dot" style="background:#a855f7"></span><span class="pal-dot" style="background:#e2c94e"></span>
+            <span>Violeta</span>
+          </button>
+          <button class="palette-btn" onclick="applyPalette('#1e3a5f','#3b82f6','#f0c040')" title="Azul marino">
+            <span class="pal-dot" style="background:#1e3a5f"></span><span class="pal-dot" style="background:#3b82f6"></span><span class="pal-dot" style="background:#f0c040"></span>
+            <span>Marino</span>
+          </button>
+          <button class="palette-btn" onclick="applyPalette('#065f46','#10b981','#d4af37')" title="Verde esmeralda">
+            <span class="pal-dot" style="background:#065f46"></span><span class="pal-dot" style="background:#10b981"></span><span class="pal-dot" style="background:#d4af37"></span>
+            <span>Esmeralda</span>
+          </button>
+          <button class="palette-btn" onclick="applyPalette('#7c4a1a','#c97c3a','#e8d5a3')" title="Bronce cálido">
+            <span class="pal-dot" style="background:#7c4a1a"></span><span class="pal-dot" style="background:#c97c3a"></span><span class="pal-dot" style="background:#e8d5a3"></span>
+            <span>Bronce</span>
+          </button>
+          <button class="palette-btn" onclick="applyPalette('#374151','#6b7280','#9ca3af')" title="Gris mineral">
+            <span class="pal-dot" style="background:#374151"></span><span class="pal-dot" style="background:#6b7280"></span><span class="pal-dot" style="background:#9ca3af"></span>
+            <span>Mineral</span>
+          </button>
+        </div>
+      </div>
+      <!-- Pickers manuales -->
+      <div class="fgrid3">
+        <div class="fg-admin"><label>Color primario <span>rojo/burdó</span></label><input type="color" id="cfg-color-red" value="#b8092a" style="height:40px;padding:2px" oninput="updateColorPreview()"/></div>
+        <div class="fg-admin"><label>Color rosa/acento</label><input type="color" id="cfg-color-rose" value="#d63a62" style="height:40px;padding:2px" oninput="updateColorPreview()"/></div>
+        <div class="fg-admin"><label>Color dorado</label><input type="color" id="cfg-color-gold" value="#c9a050" style="height:40px;padding:2px" oninput="updateColorPreview()"/></div>
+      </div>
+      <!-- Live preview -->
+      <div style="margin:1rem 0;padding:1rem;border:1px solid var(--border2);background:var(--bg)">
+        <div style="font-size:0.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:0.7rem">Preview en vivo</div>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+          <button id="lp-btn" style="padding:0.5rem 1.2rem;font-size:0.75rem;border:none;cursor:pointer;font-family:var(--font-sans);letter-spacing:.06em">Botón primario ✦</button>
+          <span id="lp-text" style="font-family:var(--font-serif);font-style:italic;font-size:1.1rem">Texto acento</span>
+          <span id="lp-gold" style="font-size:0.65rem;letter-spacing:.12em;text-transform:uppercase">· dorado ·</span>
+          <div style="display:flex;gap:4px">
+            <div id="lp-c1" style="width:24px;height:24px;border-radius:50%"></div>
+            <div id="lp-c2" style="width:24px;height:24px;border-radius:50%"></div>
+            <div id="lp-c3" style="width:24px;height:24px;border-radius:50%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('colors')">Aplicar colores ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">📝 Pie de página <em>(footer)</em></div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Texto izquierda</label><input type="text" id="cfg-footer-l" placeholder="© 2025 telo.recomiendoo · Gianna Staricco"/></div>
+        <div class="fg-admin"><label>Texto derecha</label><input type="text" id="cfg-footer-r" placeholder="Hotel Content Creator · Buenos Aires ✦"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="saveCfgGroup('footer')">Guardar ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">🔒 Contraseña del admin</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Nueva contraseña</label><input type="password" id="cfg-pass1" placeholder="Mínimo 6 caracteres"/></div>
+        <div class="fg-admin"><label>Confirmar</label><input type="password" id="cfg-pass2" placeholder="Repetir"/></div>
+      </div>
+      <div class="form-actions"><button class="save-btn" onclick="changePass()">Cambiar contraseña ✦</button></div>
+    </div>
+
+    <div class="aform">
+      <div class="aform-title">☁️ Supabase</div>
+      <div class="sec-hint">Estas credenciales están en el código del archivo HTML. Para cambiarlas debés editar el archivo directamente (las primeras líneas del script).</div>
+      <div class="fgrid2">
+        <div class="fg-admin"><label>Project URL</label><input type="text" value="(configurado en el código)" disabled/></div>
+        <div class="fg-admin"><label>Anon Key</label><input type="text" value="(configurado en el código)" disabled/></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOTANTE -->
+<a id="waBtn" href="https://wa.me/5491153255461" target="_blank" class="wa-btn" title="WhatsApp">💬</a>
+<script>
+// ═══════════════════════════════════════════════════
+// SUPABASE CLIENT
+// ═══════════════════════════════════════════════════
+async function sbFetch(path, opts={}) {
+  const r = await fetch(SUPABASE_URL + path, {
+    ...opts,
+    headers: { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY,
+      'Content-Type': 'application/json', 'Prefer': 'return=representation', ...(opts.headers||{}) }
+  });
+  if (!r.ok) { const e = await r.json().catch(()=>({})); throw new Error(e.message||'Error '+r.status); }
+  if (r.status === 204) return null;
+  return r.json();
+}
+async function sbUpload(file) {
+  const name = Date.now()+'_'+file.name.replace(/[^a-z0-9._-]/gi,'_');
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/hotel-images/${name}`, {
+    method:'POST', headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY,'Content-Type':file.type},
+    body: await file.arrayBuffer()
+  });
+  if (!r.ok) throw new Error('Error subiendo imagen');
+  return `${SUPABASE_URL}/storage/v1/object/public/hotel-images/${name}`;
+}
+
+// ═══════════════════════════════════════════════════
+// CONFIG STORE (Supabase + localStorage fallback)
+// ═══════════════════════════════════════════════════
+let CFG = {};
+const CFG_KEY = 'telo_cms_config';
+
+async function loadAllConfig() {
+  // Load from localStorage first (instant)
+  const local = localStorage.getItem(CFG_KEY);
+  if (local) try { CFG = JSON.parse(local); } catch(e) {}
+  // Then try Supabase
+  try {
+    const rows = await sbFetch('/rest/v1/config_sitio?select=*');
+    if (rows && rows.length) {
+      rows.forEach(r => { try { CFG[r.clave] = JSON.parse(r.valor); } catch(e) { CFG[r.clave] = r.valor; } });
+      localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
+    }
+  } catch(e) { /* offline, use localStorage */ }
+}
+
+async function saveCFG(key, value) {
+  CFG[key] = value;
+  localStorage.setItem(CFG_KEY, JSON.stringify(CFG));
+  try {
+    await sbFetch('/rest/v1/config_sitio', {
+      method:'POST', headers:{'Prefer':'resolution=merge-duplicates'},
+      body: JSON.stringify({clave: key, valor: typeof value === 'string' ? value : JSON.stringify(value)})
+    });
+  } catch(e) { console.warn('Supabase save failed, stored locally:', e.message); }
+}
+
+function g(key, def='') { return CFG[key] !== undefined ? CFG[key] : def; }
+
+// ═══════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════
+let isAdmin = false;
+function handleAdminBtn() { isAdmin ? showTab('admin') : (document.getElementById('loginModal').classList.add('show'), setTimeout(()=>document.getElementById('adminPassInput').focus(),100)); }
+function doLogin() {
+  const pass = localStorage.getItem('telo_admin_pass') || ADMIN_PASSWORD;
+  if (document.getElementById('adminPassInput').value === pass) {
+    isAdmin = true;
+    document.getElementById('loginModal').classList.remove('show');
+    document.getElementById('adminBtn').classList.add('active');
+    document.getElementById('adminPassInput').value = '';
+    document.getElementById('loginError').textContent = '';
+    showTab('admin');
+    loadAllConfig().then(fillAdminForms);
+    loadHotelAdmin();
+  } else {
+    document.getElementById('loginError').textContent = 'Contraseña incorrecta';
+    document.getElementById('adminPassInput').select();
+  }
+}
+function closeLogin() { document.getElementById('loginModal').classList.remove('show'); document.getElementById('adminPassInput').value=''; document.getElementById('loginError').textContent=''; }
+function logoutAdmin() { isAdmin=false; document.getElementById('adminBtn').classList.remove('active'); showTab('inicio'); }
+function changePass() {
+  const a=document.getElementById('cfg-pass1').value, b=document.getElementById('cfg-pass2').value;
+  if (a.length<6) return toast('Mínimo 6 caracteres','err');
+  if (a!==b) return toast('Las contraseñas no coinciden','err');
+  localStorage.setItem('telo_admin_pass', a);
+  document.getElementById('cfg-pass1').value=''; document.getElementById('cfg-pass2').value='';
+  toast('Contraseña actualizada ✦','ok');
+}
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+const PANEL_IDS = ['inicio','portfolio','colaboraciones','mystery','redes','contacto'];
+const TAB_DEFAULT_LABELS = {inicio:'Inicio',portfolio:'Hoteles visitados',colaboraciones:'Colaboraciones',mystery:'Mystery Guest',redes:'Redes Sociales',contacto:'Contacto'};
+
+function getAllTabIds() {
+  const order = g('tab_order', []);
+  const custom = (g('custom_tabs',[])).map(t=>t.id);
+  const allBuiltin = PANEL_IDS;
+  // Merge order with known ids (order may be stored)
+  if (order.length) {
+    // include any new builtins not yet in order
+    const missing = [...allBuiltin, ...custom].filter(id=>!order.includes(id));
+    return [...order, ...missing];
+  }
+  return [...allBuiltin, ...custom];
+}
+
+function buildTabNav() {
+  const tabNames = g('tab_names', TAB_DEFAULT_LABELS);
+  const tabVisible = g('tab_visible', {});
+  const customTabs = g('custom_tabs',[]);
+  const nav = document.getElementById('tabNav');
+  ensureCustomPanels(customTabs);
+  nav.innerHTML = getAllTabIds()
+    .filter(id => tabVisible[id] !== false)
+    .map(id => `<button class="tab-btn" data-tab="${id}" onclick="showTab('${id}')">${tabNames[id]||TAB_DEFAULT_LABELS[id]||id}</button>`)
+    .join('');
+}
+
+function ensureCustomPanels(customTabs) {
+  customTabs.forEach(tab => {
+    if (!document.getElementById('panel-'+tab.id)) {
+      const div = document.createElement('div');
+      div.className = 'panel';
+      div.id = 'panel-'+tab.id;
+      div.style.display = 'none';
+      div.innerHTML = `<div class="eyebrow">${tab.label}</div><div class="prose" style="margin-top:1rem">${tab.content||''}</div><div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+      document.querySelector('.main-wrap')?.appendChild(div) || document.body.appendChild(div);
+    }
+  });
+}
+
+function showTab(name) {
+  document.querySelectorAll('.panel').forEach(p=>p.style.display='none');
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  const panel = document.getElementById('panel-'+name);
+  if (panel) { panel.style.display='block'; panel.style.animation='none'; requestAnimationFrame(()=>{panel.style.animation='fadeIn 0.4s ease both';}); }
+  const btn = document.querySelector(`.tab-btn[data-tab="${name}"]`);
+  if (btn) btn.classList.add('active');
+  if (name==='portfolio') renderPortfolio();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showAdminSec(name) {
+  document.querySelectorAll('.admin-sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.anav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('asec-'+name)?.classList.add('active');
+  document.querySelectorAll('.anav-btn')[['hoteles','inicio','colaboraciones','mystery','redes','contacto','global'].indexOf(name)]?.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+// RENDER PUBLIC PANELS
+// ═══════════════════════════════════════════════════
+function renderAll() {
+  applyColors();
+  renderNav();
+  renderInicio();
+  renderColaboraciones();
+  renderMystery();
+  renderRedes();
+  renderContacto();
+  buildTabNav();
+}
+
+function applyColors() {
+  const r=document.documentElement.style;
+  if(g('color_red')) r.setProperty('--red', g('color_red'));
+  if(g('color_red')) r.setProperty('--red2', shadeColor(g('color_red'),-30));
+  if(g('color_rose')) r.setProperty('--rose', g('color_rose'));
+  if(g('color_gold')) r.setProperty('--gold', g('color_gold'));
+}
+function shadeColor(c,p){const n=parseInt(c.slice(1),16);const R=Math.min(255,Math.max(0,(n>>16)+p));const G=Math.min(255,Math.max(0,(n>>8&255)+p));const B=Math.min(255,Math.max(0,(n&255)+p));return'#'+[R,G,B].map(x=>x.toString(16).padStart(2,'0')).join('');}
+
+function renderNav() {
+  const logo = document.getElementById('navLogo');
+  const l1=g('logo1','telo'), l2=g('logo2','recomiendoo');
+  logo.innerHTML = l1+'.<em>'+l2+'</em>';
+  const btn=document.getElementById('navSocialBtn');
+  btn.textContent=g('nav_btn_text','✦ @telo.recomiendoo');
+  btn.href=g('nav_btn_url','https://www.tiktok.com/@telo.recomiendoo');
+  document.title = g('page_title','telo.recomiendoo — Gianna Staricco');
+  const wa=document.getElementById('waBtn');
+  wa.href='https://wa.me/'+g('wa_number','5491153255461');
+  wa.textContent=g('wa_icon','💬');
+}
+
+function renderInicio() {
+  const p = document.getElementById('panel-inicio');
+  const pills = (g('pills','Manejo de redes,Colaboraciones,Mystery Guest,Contenido visual,Hotelería,Lic. en Hotelería,TikTok · Instagram')).split(',').map(s=>s.trim()).filter(Boolean).map(s=>`<span class="pill">${s}</span>`).join('');
+  const datos = g('datos_personales',[
+    {icon:'🎓',title:'Formación',sub:'Lic. en Hotelería · Univ. Belgrano'},
+    {icon:'📍',title:'Zona de acción',sub:'Buenos Aires · GBA · Zona Oeste'},
+    {icon:'🎵',title:'TikTok',sub:'@telo.recomiendoo · 55K seguidores'},
+    {icon:'📷',title:'Instagram',sub:'@telo.recomiendoo · en crecimiento'}
+  ]).map(d=>`<div class="dato"><div class="dato-icon">${d.icon}</div><div><div class="dato-title">${d.title}</div><div class="dato-sub">${d.sub}</div></div></div>`).join('');
+  const marqueeWords = g('marquee','Hotel Kingdom,Torres del Lago,Hotel Faraón,Hotel Look,Mystery Guest,Manejo de Redes,Colaboraciones,Contenido Hotelero').split(',').map(s=>s.trim()).filter(Boolean);
+  const marqueeHtml = [...marqueeWords,...marqueeWords].map(w=>`<span class="marquee-item">${w}</span>`).join('');
+  const fotoUrl = g('foto_perfil_url','');
+  const heroVisualHtml = fotoUrl ? `<img class="hero-photo" src="${fotoUrl}" alt="foto"/>` : `<div class="hv-bg"></div><div class="hv-glow"></div><div class="hv-lbl">${g('logo1','t').charAt(0).toUpperCase()}</div>`;
+  p.innerHTML = `
+  <div class="hero-wrap">
+    <div>
+      <div class="eyebrow">${g('hero_eyebrow','Hotel Content Creator · Buenos Aires')}</div>
+      <h1 class="hero-title">
+        <span class="main">${g('hero_h1','Experiencias')}</span>
+        <span class="accent">${g('hero_h2','que se sienten')}</span>
+        <span class="outline">${g('hero_h3','Y SE RESERVAN')}</span>
+      </h1>
+      <p class="hero-sub">${g('hero_sub','Soy Gianna, licenciada en Hotelería. Creo contenido especializado en hoteles, escapadas y experiencias para parejas — desde adentro.')}</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary" onclick="showTab('${g('btn1_tab','colaboraciones')}');return false">${g('btn1_text','Quiero colaborar →')}</a>
+        <a href="#" class="btn-ghost" onclick="showTab('${g('btn2_tab','mystery')}');return false">${g('btn2_text','Mystery Guest')}</a>
+      </div>
+      <div class="pills">${pills}</div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <div class="hero-visual" style="background:#0a0510">${heroVisualHtml}</div>
+        <div class="hero-card-info">
+          <div class="hero-handle">${g('hero_handle','@telo.recomiendoo')}</div>
+          <div class="hero-tagline">${g('hero_tagline','Gianna Staricco · Hotel Content Creator · Buenos Aires')}</div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-box"><div class="stat-n">${g('stat1_n','20+')}</div><div class="stat-l">${g('stat1_l','Hoteles')}</div></div>
+        <div class="stat-box"><div class="stat-n">${g('stat2_n','15+')}</div><div class="stat-l">${g('stat2_l','Reseñas')}</div></div>
+        <div class="stat-box"><div class="stat-n">${g('stat3_n','55K')}</div><div class="stat-l">${g('stat3_l','Seguidores')}</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="marquee-wrap"><div class="marquee-track">${marqueeHtml}</div></div>
+  <div class="sobre-grid">
+    <div class="sobre-text">
+      <div class="eyebrow">${g('sobre_eyebrow','Sobre mí')}</div>
+      <h2>${g('sobre_h1','Hola, soy')} <em>${g('sobre_h2','Gianna')}</em></h2>
+      <p>${g('sobre_p1','Licenciada en Hotelería por la Universidad de Belgrano. Viví la industria hotelera desde adentro — y decidí contarla desde afuera.')}</p>
+      <p>${g('sobre_p2','No revelo que soy creadora de contenido hasta después. Cada reseña es honesta, cada imagen es real, cada experiencia es tuya también.')}</p>
+    </div>
+    <div class="dato-list">${datos}</div>
+  </div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+}
+
+function renderPortfolio() {
+  const p = document.getElementById('panel-portfolio');
+  p.innerHTML = `
+  <div class="eyebrow">Donde estuve</div>
+  <h2>Hoteles <em>visitados</em></h2>
+  <p class="port-intro">${g('port_intro','Trabajo con hoteles reales — colaboraciones, canjes y visitas propias. Si querés que tu hotel aparezca acá, escribime.')}</p>
+  <div id="hotelesGrid" class="hoteles-grid">
+    <div class="loading-card skeleton" style="height:280px"></div>
+    <div class="loading-card skeleton" style="height:280px"></div>
+    <div class="loading-card skeleton" style="height:280px"></div>
+  </div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+  fetchAndRenderHoteles();
+}
+
+let hotelesCache = null;
+async function fetchAndRenderHoteles() {
+  try {
+    if (!hotelesCache) { const d = await sbFetch('/rest/v1/hoteles?select=*&visible=eq.true&order=orden.asc,created_at.asc'); hotelesCache = d; }
+    renderHotelesGrid(hotelesCache||[]);
+  } catch(e) { renderHotelesGrid([]); }
+}
+function renderHotelesGrid(hoteles) {
+  const grid = document.getElementById('hotelesGrid');
+  if (!grid) return;
+  if (!hoteles.length) { grid.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:4rem;color:var(--muted);font-family:var(--font-serif);font-style:italic">Sin hoteles cargados aún</div>`; return; }
+  const cards = hoteles.map(h => {
+    const wide = h.es_destacado?' wide':'';
+    const bClass = h.badge_tipo==='collab'?'b-collab':'b-organic';
+    const tags = (h.tags||[]).map(t=>`<span class="hotel-tag">${t}</span>`).join('');
+    // Galería de imágenes
+    const imgs = h.imagenes && h.imagenes.length ? h.imagenes : (h.imagen_url ? [h.imagen_url] : []);
+    let imgHtml;
+    if (imgs.length > 1) {
+      const uid = 'g'+h.id;
+      const slides = imgs.map(url=>`<div class="hotel-gallery-slide"><img src="${url}" alt="${h.nombre}" loading="lazy"/></div>`).join('');
+      const dots = imgs.map((_,i)=>`<button class="gallery-dot ${i===0?'active':''}" onclick="galleryGoTo('${uid}',${i})"></button>`).join('');
+      imgHtml = `<div class="hotel-gallery-wrap" id="${uid}" data-idx="0" data-len="${imgs.length}"><div class="hotel-gallery">${slides}</div><button class="gallery-arrow left" onclick="galleryPrev('${uid}')">‹</button><button class="gallery-arrow right" onclick="galleryNext('${uid}')">›</button><div class="hotel-gallery-nav">${dots}</div></div><div class="hv2-ov"></div>`;
+    } else if (imgs.length===1) {
+      imgHtml = `<img class="hotel-img" src="${imgs[0]}" alt="${h.nombre}" loading="lazy"/><div class="hv2-ov"></div>`;
+    } else {
+      imgHtml = `<div class="hotel-placeholder" style="background:linear-gradient(155deg,#130918,#371020,#130a1a)"><span style="font-size:2rem;opacity:.3">🏨</span></div><div class="hv2-ov"></div>`;
+    }
+    const ctaHtml = h.tiktok_url ? `<a class="hotel-cta" href="${h.tiktok_url}" target="_blank">Ver en TikTok ↗</a>` : `<span class="hotel-cta" style="opacity:.3">—</span>`;
+    const waHtml = h.whatsapp ? `<a class="hotel-wa" href="https://wa.me/${h.whatsapp}" target="_blank">💬 WhatsApp</a>` : '';
+    return `<div class="hotel-card${wide}"><div class="hotel-visual">${imgHtml}</div><span class="hotel-badge ${bClass}">${h.badge_texto||'Visitado'}</span><div class="hotel-body"><div class="hotel-zona">${h.zona||''}</div><div class="hotel-name">${h.nombre}</div><div class="hotel-tags">${tags}</div><div class="hotel-foot"><span class="hotel-note">${h.nota||''}</span><div style="display:flex;gap:0.4rem;align-items:center;flex-wrap:wrap">${waHtml}${ctaHtml}</div></div></div></div>`;
+  }).join('');
+  const contactCard = `<a href="#" class="hotel-card" style="border:1.5px dashed rgba(184,9,42,0.2);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:2.5rem;text-decoration:none;min-height:220px;transition:border-color .3s" onmouseover="this.style.borderColor='rgba(184,9,42,.45)'" onmouseout="this.style.borderColor='rgba(184,9,42,0.2)'" onclick="showTab('contacto');return false"><div style="width:38px;height:38px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--muted)">+</div><div style="font-family:var(--font-serif);font-style:italic;color:var(--muted);font-size:.92rem;text-align:center">¿Tu hotel acá?</div><span style="font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(122,96,128,.38)">Contactame →</span></a>`;
+  grid.innerHTML = cards + contactCard;
+}
+
+function renderColaboraciones() {
+  const p = document.getElementById('panel-colaboraciones');
+  const items = g('col_items',['Reels y TikToks profesionales del hotel, habitaciones y experiencia','Cobertura de lobby, amenities, desayuno y momentos únicos','Publicación en TikTok e Instagram con audiencia real y activa','Entrega del material editado para que uses en tus propias redes','Reseña auténtica, sin filtros innecesarios']);
+  const steps = g('steps',[{title:'Me escribís',desc:'Contame sobre tu hotel y qué tipo de colaboración buscás.'},{title:'Coordinamos la visita',desc:'Elegimos una fecha. Llego como huésped, sin que nadie lo sepa.'},{title:'Creo el contenido',desc:'Filmo, edito y publico. Te entrego el material en 72hs.'},{title:'Medimos resultados',desc:'Te comparto las métricas a los 7 y 30 días del posteo.'}]);
+  const testimonios = g('testimonios',[{txt:'"El reel que hizo Gianna fue lo mejor que le pasó a nuestras redes en todo el año."',auth:'Hotel Kingdom · Castelar'},{txt:'"Profesional, discreta y el contenido quedó espectacular. La recomendamos 100%."',auth:'Torres del Lago · Zona Oeste'},{txt:'"Nos trajo reservas concretas. El video tuvo más de 80K reproducciones."',auth:'Hotel Look · Buenos Aires'},{txt:'"Super orgánico, auténtico. Nos mostró el hotel como queríamos."',auth:'Hotel Carabobo · GBA'}]);
+  const floatParts = g('col_float','✦|canje o fee').split('|');
+  p.innerHTML = `
+  <div class="eyebrow">${g('col_eyebrow','Trabajemos juntos')}</div>
+  <h2>${g('col_h1','¿Querés que')} <em>${g('col_h2','tu hotel')}</em> ${g('col_h3','llegue a miles?')}</h2>
+  <div class="colab-hero">
+    <div class="colab-box">
+      <h3>${g('col_box_title','La propuesta')} <em>ideal</em></h3>
+      <ul class="check-list">${items.map(i=>`<li>${i}</li>`).join('')}</ul>
+      <div class="colab-float"><span>${floatParts[0]||'✦'}</span><span>${floatParts[1]||'canje o fee'}</span></div>
+    </div>
+    <div class="steps">
+      <div class="eyebrow">Cómo funciona</div>
+      ${steps.map((s,i)=>`<div class="step"><div class="step-n">${i+1}</div><div><h4>${s.title}</h4><p>${s.desc}</p></div></div>`).join('')}
+    </div>
+  </div>
+  <div class="eyebrow">Lo que dicen</div>
+  <div class="testimonios">${testimonios.map(t=>`<div class="test-card"><div class="test-stars">★★★★★</div><div class="test-txt">${t.txt}</div><div class="test-auth">${t.auth}</div></div>`).join('')}</div>
+  <div style="text-align:center;margin-top:2.5rem"><a href="#" class="btn-primary" onclick="showTab('${g('col_cta_tab','contacto')}');return false">${g('col_cta_text','Quiero colaborar con mi hotel →')}</a></div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+}
+
+function renderMystery() {
+  const p = document.getElementById('panel-mystery');
+  const tagsA = g('mg_tags_active','Check-in,Habitación,Servicio,Desayuno,Atención,Limpieza').split(',').map(t=>t.trim());
+  const tagsI = g('mg_tags_inactive','Amenities,Ruido,Relación precio').split(',').map(t=>t.trim());
+  const allTags = [...tagsA.map(t=>`<span class="mg-tag active">${t}</span>`), ...tagsI.map(t=>`<span class="mg-tag">${t}</span>`)].join('');
+  const bars = g('mg_bars','Check-in:9,Habitación:8.5,Servicio:9.2,Limpieza:9.5,Desayuno:7.8,Relación precio:8.8').split(',').map(b=>{const[l,v]=b.trim().split(':');return`<div class="sc-row"><div class="sc-bar-lbl">${l}</div><div class="sc-track"><div class="sc-fill" style="width:${parseFloat(v)*10}%"></div></div><div class="sc-val">${v}</div></div>`;}).join('');
+  const mgItems = g('mg_items',[{icon:'📋',title:'Informe detallado',desc:'PDF completo con evaluación de cada área, fotos y recomendaciones priorizadas por impacto.'},{icon:'🎥',title:'Registro audiovisual',desc:'Video del recorrido completo (opcional) para complementar el informe escrito.'},{icon:'📊',title:'Plan de mejora',desc:'Tres acciones concretas que podés implementar en las próximas 2 semanas.'},{icon:'🔄',title:'Seguimiento',desc:'Reunión de 30 minutos para presentar los resultados y responder preguntas del equipo.'}]);
+  p.innerHTML = `
+  <div class="mg-wrap">
+    <div class="mg-glow mg-glow-1"></div><div class="mg-glow mg-glow-2"></div>
+    <div class="mg-inner">
+      <div>
+        <div class="eyebrow">${g('mg_eyebrow','Auditoría encubierta')}</div>
+        <h2 class="mg-title"><span class="w1">${g('mg_t1','MYSTERY')}</span><span class="w2">${g('mg_t2','Guest')}</span></h2>
+        <p class="mg-subtitle">${g('mg_subtitle','Me hospedo como huésped anónima y evalúo cada aspecto de la experiencia — sin que nadie lo sepa hasta el final.')}</p>
+        <p class="mg-desc">${g('mg_desc','Soy Licenciada en Hotelería con formación específica en evaluación de estándares. Conozco los protocolos desde adentro.')}</p>
+        <div class="mg-tags-wrap">${allTags}</div>
+        <div class="mg-btns">
+          <a href="#" class="btn-primary" onclick="showTab('${g('mg_btn1_tab','contacto')}');return false">${g('mg_btn1','Quiero una auditoría →')}</a>
+          <a href="#" class="btn-ghost" onclick="showTab('${g('mg_btn2_tab','colaboraciones')}');return false">${g('mg_btn2','Ver colaboraciones')}</a>
+        </div>
+      </div>
+      <div>
+        <div class="mg-scorecard">
+          <div class="sc-header"><div class="sc-live">● En evaluación</div><div class="sc-id">${g('sc_id','MG-2025-047')}</div></div>
+          <div class="sc-score-row">
+            <div><div class="sc-lbl">Puntaje general</div><div class="sc-score"><span class="big">${g('sc_score','8.7')}</span><span class="sml">/10</span></div><div class="sc-stars">★★★★★</div></div>
+            <div style="text-align:right"><div class="sc-lbl">Categoría</div><div style="font-family:var(--font-serif);font-size:1.1rem">${g('sc_cat','Boutique')}</div><div class="sc-lbl" style="margin-top:.2rem">${g('sc_loc','Buenos Aires')}</div></div>
+          </div>
+          <div class="sc-bars">${bars}</div>
+          <div class="sc-footer">
+            <div class="sc-stat"><div class="sc-stat-n">${g('sc_s1n','47')}</div><div class="sc-stat-l">${g('sc_s1l','Auditorías')}</div></div>
+            <div class="sc-stat"><div class="sc-stat-n">${g('sc_s2n','98%')}</div><div class="sc-stat-l">${g('sc_s2l','Satisfacción')}</div></div>
+            <div class="sc-stat"><div class="sc-stat-n">${g('sc_s3n','72hs')}</div><div class="sc-stat-l">${g('sc_s3l','Entrega')}</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mg-what">${mgItems.map(i=>`<div class="mg-item"><h5>${i.icon} ${i.title}</h5><p>${i.desc}</p></div>`).join('')}</div>
+  </div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+}
+
+function renderRedes() {
+  const p = document.getElementById('panel-redes');
+  const feeds = g('feeds',[
+    {avatar:'🌙',handle:'@hoteloscuro',tipo:'Estilo: Dark & Sensual',style:'dark',alcance:'42K',eng:'9.1%',cells:['Suite','Detalles','Jacuzzi','Lobby','Noche','Vista','Amenities']},
+    {avatar:'🍂',handle:'@hotelcalido',tipo:'Estilo: Cálido & Romántico',style:'warm',alcance:'31K',eng:'8.4%',cells:['Desayuno','Suite','Galería','Lobby','Terraza','Deco','Pool']},
+    {avatar:'✨',handle:'@hotelmoderno',tipo:'Estilo: Moderno & Limpio',style:'modern',alcance:'35K',eng:'7.8%',cells:['Lobby','Habitación','Detalles','Vista','Pool','Amenities','Deco']}
+  ]);
+  const feedsHtml = feeds.map(f => {
+    const cells = [...f.cells,...f.cells].slice(0,9).map((c,i)=>`<div class="feed-cell fc-${f.style} fc${i+1}"><div class="fc-ov"></div>${i%3===0?'<div class="fc-play">▶</div>':''}<div class="fc-txt">${c}</div></div>`).join('');
+    return `<div class="feed-example"><div class="feed-header"><div class="feed-avatar">${f.avatar}</div><div><div class="feed-handle">${f.handle}</div><div class="feed-type">${f.tipo}</div></div><div class="feed-follow">Seguir</div></div><div class="feed-grid">${cells}</div><div class="feed-stats"><span>↑ ${f.alcance} alcance mensual</span><span>${f.eng} engagement</span></div></div>`;
+  }).join('');
+  const t1=g('red_h1','Tu hotel,'), t2=g('red_h2','presente'), t3=g('red_h3','todos los días');
+  const titleHtml = t2 ? `${t1} <em>${t2}</em> ${t3}` : `${t1} ${t3}`;
+  p.innerHTML = `
+  <div class="eyebrow">${g('red_eyebrow','Manejo de redes')}</div>
+  <h2>${titleHtml}</h2>
+  <p class="prose" style="max-width:600px;margin-bottom:2rem">${g('red_sub','No alcanza con subir fotos. El contenido hotelero necesita estrategia, estética y consistencia.')}</p>
+  <div class="feeds-wrap">${feedsHtml}</div>
+  <div style="text-align:center;margin-top:3rem;padding:2.5rem;border:1px solid var(--border);background:var(--card)">
+    <div style="font-family:var(--font-serif);font-size:1.5rem;font-weight:300;margin-bottom:.6rem">${g('red_cta_title','¿Querés que maneje las redes de tu hotel?')}</div>
+    <p class="prose" style="margin-bottom:1.4rem;font-size:.82rem">${g('red_cta_desc','Consultame por precios y disponibilidad. Los lugares son limitados.')}</p>
+    <a href="#" class="btn-primary" onclick="showTab('${g('red_cta_tab','contacto')}');return false">${g('red_cta_btn','Consultar precio →')}</a>
+  </div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+}
+
+function renderContacto() {
+  const p = document.getElementById('panel-contacto');
+  const contactos = g('contactos',[
+    {icon:'📷',title:'Instagram',desc:'@telo.recomiendoo — DM abierto',url:'https://instagram.com/telo.recomiendoo'},
+    {icon:'💬',title:'WhatsApp',desc:'11 5325-5461',url:'https://wa.me/5491153255461'},
+    {icon:'🎵',title:'TikTok',desc:'@telo.recomiendoo · 55K seguidores',url:'https://www.tiktok.com/@telo.recomiendoo'},
+    {icon:'📧',title:'Email',desc:'giannastaricco@yahoo.com.ar',url:'mailto:giannastaricco@yahoo.com.ar'}
+  ]);
+  const formOpts = g('form_opts',['Colaboración / Canje para mi hotel','Manejo de redes sociales','Mystery Guest / Auditoría','Producción de contenido (reels/TikTok)','Consulta general']);
+  const t1=g('ct_h1','Hablemos de'), t2=g('ct_h2','tu hotel');
+  p.innerHTML = `
+  <div class="eyebrow">${g('ct_eyebrow','Escribime')}</div>
+  <h2>${t1} <em>${t2}</em></h2>
+  <div class="contacto-wrap" style="margin-top:2.2rem">
+    <div>
+      <p class="prose" style="margin-bottom:1.6rem">${g('ct_desc','¿Querés una colaboración, que maneje tus redes o hacerme un Mystery Guest? Escribime por donde quieras.')}</p>
+      <div class="c-opts">${contactos.map(c=>`<a href="${c.url}" target="_blank" class="c-opt"><div class="c-opt-icon">${c.icon}</div><div><h4>${c.title}</h4><p>${c.desc}</p></div></a>`).join('')}</div>
+    </div>
+    <div class="cform" id="cformWrap">
+      <div class="f2">
+        <div class="fg"><label>Nombre</label><input type="text" id="cf-nombre" placeholder="Tu nombre"/></div>
+        <div class="fg"><label>Hotel / Marca</label><input type="text" id="cf-hotel" placeholder="Nombre del hotel"/></div>
+      </div>
+      <div class="fg"><label>¿Qué necesitás?</label><select id="cf-tipo"><option value="">Seleccionar...</option>${formOpts.map(o=>`<option>${o}</option>`).join('')}</select></div>
+      <div class="fg"><label>Mensaje</label><textarea id="cf-msg" placeholder="Contame sobre tu hotel..."></textarea></div>
+      <p class="f-note">${g('form_nota','* Respondo en menos de 24hs. Para urgencias, escribime al WhatsApp o Instagram.')}</p>
+      <button class="btn-primary" style="width:100%;padding:.95rem;justify-content:center" onclick="submitForm()">${g('form_btn','Enviar ✦')}</button>
+    </div>
+  </div>
+  <div class="panel-footer"><p>${g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco')}</p><span>${g('footer_r','Hotel Content Creator · Buenos Aires ✦')}</span></div>`;
+}
+
+async function submitForm() {
+  const action = g('form_action','');
+  const successMsg = g('form_success','¡Mensaje enviado! Te respondo pronto ✦');
+  if (action && action.startsWith('http')) {
+    const data = { nombre:document.getElementById('cf-nombre')?.value, hotel:document.getElementById('cf-hotel')?.value, tipo:document.getElementById('cf-tipo')?.value, mensaje:document.getElementById('cf-msg')?.value };
+    try { await fetch(action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); } catch(e){}
+  }
+  toast(successMsg,'ok');
+}
+
+// ═══════════════════════════════════════════════════
+// HOTELES ADMIN
+// ═══════════════════════════════════════════════════
+async function loadHotelAdmin() {
+  const list = document.getElementById('hotelListAdmin');
+  list.innerHTML = '<div style="color:var(--muted);font-size:0.8rem;padding:1rem">Cargando...</div>';
+  try {
+    const data = await sbFetch('/rest/v1/hoteles?select=*&order=orden.asc,created_at.asc');
+    hotelesCache = null;
+    if (!data||!data.length) { list.innerHTML='<div style="color:var(--muted);font-size:0.8rem;padding:1rem">Sin hoteles aún. ¡Agregá el primero!</div>'; return; }
+    list.innerHTML = data.map(h=>`
+      <div class="rep-item">
+        ${h.imagen_url?`<img src="${h.imagen_url}" style="width:52px;height:40px;object-fit:cover;flex-shrink:0;border:1px solid var(--border2)">`:`<div style="width:52px;height:40px;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">🏨</div>`}
+        <div class="rep-item-body"><div class="rep-item-name">${h.nombre}</div><div class="rep-item-sub">${h.zona||'—'} · orden:${h.orden} · ${h.visible?'✅ visible':'⬛ oculto'}${h.es_destacado?' · ⭐':''}</div></div>
+        <div class="rep-item-actions">
+          <button class="rep-btn rep-edit" onclick="openHotelForm('${h.id}')">Editar</button>
+          <button class="rep-btn rep-del" onclick="deleteHotel('${h.id}','${h.nombre.replace(/'/g,"\\'")}')">Borrar</button>
+        </div>
+      </div>`).join('');
+  } catch(e) { list.innerHTML=`<div style="color:var(--rose);font-size:0.78rem;padding:1rem">Error: ${e.message}</div>`; }
+}
+
+let _editingHotelId = null;
+let _galleryFiles = []; // {file, previewUrl, uploaded}
+
+async function openHotelForm(id) {
+  _editingHotelId = id;
+  _galleryFiles = [];
+  document.getElementById('hotelForm').style.display = 'block';
+  document.getElementById('hotelFormTitle').textContent = id ? 'Editar hotel' : 'Nuevo hotel';
+  if (!id) { resetHotelForm(); return; }
+  try {
+    const [h] = await sbFetch(`/rest/v1/hoteles?id=eq.${id}&select=*`);
+    document.getElementById('hf-nombre').value = h.nombre||'';
+    document.getElementById('hf-zona').value = h.zona||'';
+    document.getElementById('hf-badge-tipo').value = h.badge_tipo||'collab';
+    document.getElementById('hf-badge-texto').value = h.badge_texto||'';
+    document.getElementById('hf-tags').value = (h.tags||[]).join(', ');
+    document.getElementById('hf-nota').value = h.nota||'';
+    document.getElementById('hf-tiktok').value = h.tiktok_url||'';
+    document.getElementById('hf-orden').value = h.orden||0;
+    document.getElementById('hf-whatsapp').value = h.whatsapp||'';
+    // Cargar imágenes existentes en galería
+    const existingImgs = h.imagenes && h.imagenes.length ? h.imagenes : (h.imagen_url ? [h.imagen_url] : []);
+    _galleryFiles = existingImgs.map(url=>({file:null, previewUrl:url, uploaded:url}));
+    // Backward compat: set url field with first image
+    document.getElementById('hf-img-url').value = existingImgs.length ? existingImgs.join(', ') : '';
+    renderGalleryThumbs();
+    togSet('hf-t-visible','hf-visible', h.visible!==false);
+    togSet('hf-t-dest','hf-dest', !!h.es_destacado);
+    document.getElementById('hotelForm').scrollIntoView({behavior:'smooth'});
+  } catch(e) { toast('Error cargando hotel','err'); }
+}
+function closeHotelForm() { document.getElementById('hotelForm').style.display='none'; resetHotelForm(); }
+function resetHotelForm() {
+  ['hf-nombre','hf-zona','hf-tags','hf-nota','hf-tiktok','hf-img-url','hf-whatsapp'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('hf-badge-tipo').value='collab';
+  document.getElementById('hf-badge-texto').value='Colaboración';
+  document.getElementById('hf-orden').value='0';
+  document.getElementById('hf-img-files').value='';
+  document.getElementById('hf-up-status').textContent='';
+  _galleryFiles = [];
+  renderGalleryThumbs();
+  togSet('hf-t-visible','hf-visible',true);
+  togSet('hf-t-dest','hf-dest',false);
+}
+
+// ─── Gallery multi-image ───
+function handleGalleryFiles(input) {
+  const files = Array.from(input.files);
+  files.forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      _galleryFiles.push({file, previewUrl:e.target.result, uploaded:null});
+      renderGalleryThumbs();
+    };
+    reader.readAsDataURL(file);
+  });
+  input.value = '';
+}
+function renderGalleryThumbs() {
+  const wrap = document.getElementById('galleryThumbs');
+  if (!wrap) return;
+  if (!_galleryFiles.length) { wrap.innerHTML='<div style="font-size:0.65rem;color:var(--muted);padding:0.4rem">Sin imágenes. Subí al menos una.</div>'; return; }
+  wrap.innerHTML = _galleryFiles.map((f,i)=>`
+    <div class="gallery-thumb-item">
+      <img src="${f.previewUrl}" alt="img ${i+1}"/>
+      ${i===0?'<div class="gallery-main-label">principal</div>':''}
+      <button class="gallery-thumb-del" onclick="removeGalleryImg(${i})" title="Quitar">✕</button>
+    </div>`).join('');
+}
+function removeGalleryImg(idx) {
+  _galleryFiles.splice(idx,1);
+  renderGalleryThumbs();
+}
+async function uploadGalleryFiles() {
+  const status = document.getElementById('hf-up-status');
+  const toUpload = _galleryFiles.filter(f=>f.file && !f.uploaded);
+  if (toUpload.length) {
+    status.textContent = `Subiendo ${toUpload.length} imagen(es)...`;
+    for (const f of toUpload) {
+      try { f.uploaded = await sbUpload(f.file); } catch(e) { toast('Error subiendo: '+e.message,'err'); return false; }
+    }
+    status.textContent = `✅ ${_galleryFiles.length} imagen(es) listas`;
+  }
+  return true;
+}
+
+async function saveHotel() {
+  const nombre = document.getElementById('hf-nombre').value.trim();
+  if (!nombre) return toast('El nombre es requerido','err');
+  // Upload new gallery files
+  const ok = await uploadGalleryFiles();
+  if (!ok) return;
+  // Build images array: uploaded URLs only
+  const urlField = document.getElementById('hf-img-url').value.trim();
+  let imagenes = _galleryFiles.filter(f=>f.uploaded).map(f=>f.uploaded);
+  // If no gallery files but URL field has values, parse those
+  if (!imagenes.length && urlField) {
+    imagenes = urlField.split(',').map(s=>s.trim()).filter(Boolean);
+  }
+  const imgUrl = imagenes[0] || null;
+  const payload = {
+    nombre,
+    zona: document.getElementById('hf-zona').value.trim(),
+    badge_tipo: document.getElementById('hf-badge-tipo').value,
+    badge_texto: document.getElementById('hf-badge-texto').value.trim(),
+    tags: document.getElementById('hf-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+    nota: document.getElementById('hf-nota').value.trim(),
+    tiktok_url: document.getElementById('hf-tiktok').value.trim(),
+    orden: parseInt(document.getElementById('hf-orden').value)||0,
+    imagen_url: imgUrl,
+    imagenes: imagenes.length ? imagenes : null,
+    whatsapp: document.getElementById('hf-whatsapp').value.replace(/\D/g,'') || null,
+    visible: document.getElementById('hf-visible').value==='true',
+    es_destacado: document.getElementById('hf-dest').value==='true'
+  };
+  try {
+    if (_editingHotelId) await sbFetch(`/rest/v1/hoteles?id=eq.${_editingHotelId}`,{method:'PATCH',body:JSON.stringify(payload)});
+    else await sbFetch('/rest/v1/hoteles',{method:'POST',body:JSON.stringify(payload)});
+    hotelesCache=null; toast('Hotel guardado ✦','ok'); closeHotelForm(); loadHotelAdmin();
+  } catch(e) { toast('Error: '+e.message,'err'); }
+}
+async function deleteHotel(id, nombre) {
+  if (!confirm(`¿Borrar "${nombre}"?`)) return;
+  try { await sbFetch(`/rest/v1/hoteles?id=eq.${id}`,{method:'DELETE'}); hotelesCache=null; toast('Hotel eliminado','ok'); loadHotelAdmin(); }
+  catch(e) { toast('Error: '+e.message,'err'); }
+}
+
+// ═══════════════════════════════════════════════════
+// SAVE CONFIG GROUPS
+// ═══════════════════════════════════════════════════
+async function saveCfgGroup(group) {
+  const saves = [];
+  if (group==='nav') { saves.push(['logo1',v('cfg-logo1')],['logo2',v('cfg-logo2')],['page_title',v('cfg-page-title')]); }
+  if (group==='navbtn') { saves.push(['nav_btn_text',v('cfg-nav-btn-text')],['nav_btn_url',v('cfg-nav-btn-url')]); }
+  if (group==='tabs') {
+    const names={}, visible={};
+    const order = [];
+    document.querySelectorAll('.tab-manage-row').forEach(row=>{
+      const id = row.dataset.tabid;
+      names[id] = row.querySelector('.tab-manage-name')?.value || id;
+      visible[id] = row.querySelector('.tab-manage-vis')?.checked !== false;
+      order.push(id);
+    });
+    // persist custom tabs content
+    const customTabs = g('custom_tabs',[]);
+    saves.push(['tab_names',names],['tab_visible',visible],['tab_order',order],['custom_tabs',customTabs]);
+  }
+  if (group==='hero') { saves.push(['hero_h1',v('cfg-h1')],['hero_h2',v('cfg-h2')],['hero_h3',v('cfg-h3')],['hero_sub',v('cfg-hero-sub')],['hero_eyebrow',v('cfg-hero-eyebrow')],['pills',v('cfg-pills')],['btn1_text',v('cfg-btn1-text')],['btn1_tab',v('cfg-btn1-tab')],['btn2_text',v('cfg-btn2-text')],['btn2_tab',v('cfg-btn2-tab')]); }
+  if (group==='herocard') {
+    const fotoFile = document.getElementById('cfg-foto-file').files[0];
+    let fotoUrl = v('cfg-foto-url');
+    if (fotoFile) { try { toast('Subiendo foto...',''); fotoUrl = await sbUpload(fotoFile); } catch(e) { toast('Error subiendo','err'); return; } }
+    saves.push(['foto_perfil_url',fotoUrl],['hero_handle',v('cfg-handle')],['hero_tagline',v('cfg-tagline')]);
+  }
+  if (group==='stats') { saves.push(['stat1_n',v('cfg-stat1-n')],['stat1_l',v('cfg-stat1-l')],['stat2_n',v('cfg-stat2-n')],['stat2_l',v('cfg-stat2-l')],['stat3_n',v('cfg-stat3-n')],['stat3_l',v('cfg-stat3-l')]); }
+  if (group==='marquee') { saves.push(['marquee',v('cfg-marquee')]); }
+  if (group==='sobre') { saves.push(['sobre_eyebrow',v('cfg-sobre-eyebrow')],['sobre_h1',v('cfg-sobre-h1')],['sobre_h2',v('cfg-sobre-h2')],['sobre_p1',v('cfg-sobre-p1')],['sobre_p2',v('cfg-sobre-p2')]); }
+  if (group==='datos') {
+    const datos = [];
+    document.querySelectorAll('.dato-row').forEach(r=>{datos.push({icon:r.querySelector('.dr-icon').value,title:r.querySelector('.dr-title').value,sub:r.querySelector('.dr-sub').value});});
+    saves.push(['datos_personales',datos]);
+  }
+  if (group==='portintro') { saves.push(['port_intro',v('cfg-port-intro')]); }
+  if (group==='whatsapp') { saves.push(['wa_number',v('cfg-wa')],['wa_icon',v('cfg-wa-icon')]); }
+  if (group==='col-header') { saves.push(['col_eyebrow',v('cfg-col-eyebrow')],['col_h1',v('cfg-col-h1')],['col_h2',v('cfg-col-h2')],['col_h3',v('cfg-col-h3')]); }
+  if (group==='col-box') { saves.push(['col_box_title',v('cfg-col-box-title')],['col_float',v('cfg-col-float')],['col_items',v('cfg-col-items').split('\n').map(s=>s.trim()).filter(Boolean)]); }
+  if (group==='steps') {
+    const steps=[];
+    document.querySelectorAll('.step-row').forEach(r=>{steps.push({title:r.querySelector('.sr-title').value,desc:r.querySelector('.sr-desc').value});});
+    saves.push(['steps',steps]);
+  }
+  if (group==='testimonios') {
+    const ts=[];
+    document.querySelectorAll('.testim-row').forEach(r=>{ts.push({txt:r.querySelector('.tr-txt').value,auth:r.querySelector('.tr-auth').value});});
+    saves.push(['testimonios',ts]);
+  }
+  if (group==='col-cta') { saves.push(['col_cta_text',v('cfg-col-cta-text')],['col_cta_tab',v('cfg-col-cta-tab')]); }
+  if (group==='mg-header') { saves.push(['mg_eyebrow',v('cfg-mg-eyebrow')],['mg_t1',v('cfg-mg-t1')],['mg_t2',v('cfg-mg-t2')],['mg_subtitle',v('cfg-mg-subtitle')],['mg_desc',v('cfg-mg-desc')]); }
+  if (group==='mg-tags') { saves.push(['mg_tags_active',v('cfg-mg-tags-active')],['mg_tags_inactive',v('cfg-mg-tags-inactive')]); }
+  if (group==='mg-btns') { saves.push(['mg_btn1',v('cfg-mg-btn1')],['mg_btn1_tab',v('cfg-mg-btn1-tab')],['mg_btn2',v('cfg-mg-btn2')],['mg_btn2_tab',v('cfg-mg-btn2-tab')]); }
+  if (group==='mg-scorecard') {
+    saves.push(['sc_id',v('cfg-sc-id')],['sc_score',v('cfg-sc-score')],['sc_cat',v('cfg-sc-cat')],['sc_loc',v('cfg-sc-loc')],['mg_bars',v('cfg-sc-bars').split('\n').filter(Boolean).join(',')],['sc_s1n',v('cfg-sc-s1n')],['sc_s2n',v('cfg-sc-s2n')],['sc_s3n',v('cfg-sc-s3n')],['sc_s1l',v('cfg-sc-s1l')],['sc_s2l',v('cfg-sc-s2l')],['sc_s3l',v('cfg-sc-s3l')]);
+  }
+  if (group==='mg-items') {
+    const items=[];
+    document.querySelectorAll('.mgitem-row').forEach(r=>{items.push({icon:r.querySelector('.mi-icon').value,title:r.querySelector('.mi-title').value,desc:r.querySelector('.mi-desc').value});});
+    saves.push(['mg_items',items]);
+  }
+  if (group==='redes-header') { saves.push(['red_eyebrow',v('cfg-red-eyebrow')],['red_h1',v('cfg-red-h1')],['red_h2',v('cfg-red-h2')],['red_h3',v('cfg-red-h3')],['red_sub',v('cfg-red-sub')]); }
+  if (group==='feeds') {
+    const feeds=[];
+    document.querySelectorAll('.feed-row').forEach(r=>{feeds.push({avatar:r.querySelector('.fr-avatar').value,handle:r.querySelector('.fr-handle').value,tipo:r.querySelector('.fr-tipo').value,style:r.querySelector('.fr-style').value,alcance:r.querySelector('.fr-alcance').value,eng:r.querySelector('.fr-eng').value,cells:r.querySelector('.fr-cells').value.split(',').map(s=>s.trim()).filter(Boolean)});});
+    saves.push(['feeds',feeds]);
+  }
+  if (group==='redes-cta') { saves.push(['red_cta_title',v('cfg-red-cta-title')],['red_cta_desc',v('cfg-red-cta-desc')],['red_cta_btn',v('cfg-red-cta-btn')],['red_cta_tab',v('cfg-red-cta-tab')]); }
+  if (group==='contacto-header') { saves.push(['ct_eyebrow',v('cfg-ct-eyebrow')],['ct_h1',v('cfg-ct-h1')],['ct_h2',v('cfg-ct-h2')],['ct_desc',v('cfg-ct-desc')]); }
+  if (group==='contactos') {
+    const cs=[];
+    document.querySelectorAll('.contacto-row').forEach(r=>{cs.push({icon:r.querySelector('.cr-icon').value,title:r.querySelector('.cr-title').value,desc:r.querySelector('.cr-desc').value,url:r.querySelector('.cr-url').value});});
+    saves.push(['contactos',cs]);
+  }
+  if (group==='contacto-form') { saves.push(['form_opts',v('cfg-form-opts').split('\n').map(s=>s.trim()).filter(Boolean)],['form_nota',v('cfg-form-nota')],['form_btn',v('cfg-form-btn')]); }
+  if (group==='contacto-action') { saves.push(['form_action',v('cfg-form-action')],['form_success',v('cfg-form-success')]); }
+  if (group==='colors') { saves.push(['color_red',v('cfg-color-red')],['color_rose',v('cfg-color-rose')],['color_gold',v('cfg-color-gold')]); }
+  if (group==='footer') { saves.push(['footer_l',v('cfg-footer-l')],['footer_r',v('cfg-footer-r')]); }
+
+  try {
+    for (const [key,val] of saves) await saveCFG(key, val);
+    toast('Guardado ✦','ok');
+    renderAll(); // re-render public panels
+  } catch(e) { toast('Error: '+e.message,'err'); }
+}
+
+// ═══════════════════════════════════════════════════
+// FILL ADMIN FORMS FROM CONFIG
+// ═══════════════════════════════════════════════════
+function fillAdminForms() {
+  // Global / Nav
+  sv('cfg-logo1', g('logo1','telo')); sv('cfg-logo2', g('logo2','recomiendoo'));
+  sv('cfg-page-title', g('page_title','telo.recomiendoo — Gianna Staricco'));
+  sv('cfg-nav-btn-text', g('nav_btn_text','✦ @telo.recomiendoo'));
+  sv('cfg-nav-btn-url', g('nav_btn_url','https://www.tiktok.com/@telo.recomiendoo'));
+  // Tabs editor — full manager with drag & drop
+  fillTabsEditor();
+  // Hero
+  sv('cfg-h1',g('hero_h1','Experiencias')); sv('cfg-h2',g('hero_h2','que se sienten')); sv('cfg-h3',g('hero_h3','Y SE RESERVAN'));
+  sv('cfg-hero-sub',g('hero_sub','')); sv('cfg-hero-eyebrow',g('hero_eyebrow','Hotel Content Creator · Buenos Aires'));
+  sv('cfg-pills',g('pills','Manejo de redes,Colaboraciones,Mystery Guest,Contenido visual,Hotelería'));
+  sv('cfg-btn1-text',g('btn1_text','Quiero colaborar →')); sv('cfg-btn1-tab',g('btn1_tab','colaboraciones'));
+  sv('cfg-btn2-text',g('btn2_text','Mystery Guest')); sv('cfg-btn2-tab',g('btn2_tab','mystery'));
+  // Hero card
+  sv('cfg-foto-url',g('foto_perfil_url',''));
+  if (g('foto_perfil_url','')) { const p=document.getElementById('cfg-foto-preview'); p.src=g('foto_perfil_url'); p.style.display='block'; }
+  sv('cfg-handle',g('hero_handle','@telo.recomiendoo')); sv('cfg-tagline',g('hero_tagline','Gianna Staricco · Hotel Content Creator'));
+  // Stats
+  sv('cfg-stat1-n',g('stat1_n','20+')); sv('cfg-stat1-l',g('stat1_l','Hoteles'));
+  sv('cfg-stat2-n',g('stat2_n','15+')); sv('cfg-stat2-l',g('stat2_l','Reseñas'));
+  sv('cfg-stat3-n',g('stat3_n','55K')); sv('cfg-stat3-l',g('stat3_l','Seguidores'));
+  // Marquee
+  sv('cfg-marquee',g('marquee','Hotel Kingdom,Torres del Lago,Hotel Faraón,Hotel Look,Mystery Guest,Manejo de Redes'));
+  // Sobre
+  sv('cfg-sobre-eyebrow',g('sobre_eyebrow','Sobre mí')); sv('cfg-sobre-h1',g('sobre_h1','Hola, soy')); sv('cfg-sobre-h2',g('sobre_h2','Gianna'));
+  sv('cfg-sobre-p1',g('sobre_p1','')); sv('cfg-sobre-p2',g('sobre_p2',''));
+  // Datos personales
+  buildDatosEditor();
+  // Port intro
+  sv('cfg-port-intro',g('port_intro','Trabajo con hoteles reales — colaboraciones, canjes y visitas propias.'));
+  // WhatsApp
+  sv('cfg-wa',g('wa_number','5491153255461')); sv('cfg-wa-icon',g('wa_icon','💬'));
+  // Colaboraciones
+  sv('cfg-col-eyebrow',g('col_eyebrow','Trabajemos juntos')); sv('cfg-col-h1',g('col_h1','¿Querés que')); sv('cfg-col-h2',g('col_h2','tu hotel')); sv('cfg-col-h3',g('col_h3','llegue a miles?'));
+  sv('cfg-col-box-title',g('col_box_title','La propuesta ideal')); sv('cfg-col-float',g('col_float','✦|canje o fee'));
+  sv('cfg-col-items',g('col_items',['Reels y TikToks profesionales','Cobertura completa del hotel','Publicación en redes','Entrega del material','Reseña auténtica']).join('\n'));
+  buildStepsEditor(); buildTestimEditor();
+  sv('cfg-col-cta-text',g('col_cta_text','Quiero colaborar con mi hotel →')); sv('cfg-col-cta-tab',g('col_cta_tab','contacto'));
+  // Mystery
+  sv('cfg-mg-eyebrow',g('mg_eyebrow','Auditoría encubierta')); sv('cfg-mg-t1',g('mg_t1','MYSTERY')); sv('cfg-mg-t2',g('mg_t2','Guest'));
+  sv('cfg-mg-subtitle',g('mg_subtitle','')); sv('cfg-mg-desc',g('mg_desc',''));
+  sv('cfg-mg-tags-active',g('mg_tags_active','Check-in,Habitación,Servicio,Desayuno,Atención,Limpieza'));
+  sv('cfg-mg-tags-inactive',g('mg_tags_inactive','Amenities,Ruido,Relación precio'));
+  sv('cfg-mg-btn1',g('mg_btn1','Quiero una auditoría →')); sv('cfg-mg-btn1-tab',g('mg_btn1_tab','contacto'));
+  sv('cfg-mg-btn2',g('mg_btn2','Ver colaboraciones')); sv('cfg-mg-btn2-tab',g('mg_btn2_tab','colaboraciones'));
+  sv('cfg-sc-id',g('sc_id','MG-2025-047')); sv('cfg-sc-score',g('sc_score','8.7')); sv('cfg-sc-cat',g('sc_cat','Boutique')); sv('cfg-sc-loc',g('sc_loc','Buenos Aires'));
+  sv('cfg-sc-bars',g('mg_bars','Check-in:9,Habitación:8.5,Servicio:9.2,Limpieza:9.5,Desayuno:7.8,Relación precio:8.8').split(',').join('\n'));
+  sv('cfg-sc-s1n',g('sc_s1n','47')); sv('cfg-sc-s2n',g('sc_s2n','98%')); sv('cfg-sc-s3n',g('sc_s3n','72hs'));
+  sv('cfg-sc-s1l',g('sc_s1l','Auditorías')); sv('cfg-sc-s2l',g('sc_s2l','Satisfacción')); sv('cfg-sc-s3l',g('sc_s3l','Entrega'));
+  buildMgItemsEditor();
+  // Redes
+  sv('cfg-red-eyebrow',g('red_eyebrow','Manejo de redes')); sv('cfg-red-h1',g('red_h1','Tu hotel,')); sv('cfg-red-h2',g('red_h2','presente')); sv('cfg-red-h3',g('red_h3','todos los días'));
+  sv('cfg-red-sub',g('red_sub','No alcanza con subir fotos. El contenido hotelero necesita estrategia, estética y consistencia.'));
+  buildFeedsEditor();
+  sv('cfg-red-cta-title',g('red_cta_title','¿Querés que maneje las redes de tu hotel?'));
+  sv('cfg-red-cta-desc',g('red_cta_desc','Consultame por precios y disponibilidad. Los lugares son limitados.'));
+  sv('cfg-red-cta-btn',g('red_cta_btn','Consultar precio →')); sv('cfg-red-cta-tab',g('red_cta_tab','contacto'));
+  // Contacto
+  sv('cfg-ct-eyebrow',g('ct_eyebrow','Escribime')); sv('cfg-ct-h1',g('ct_h1','Hablemos de')); sv('cfg-ct-h2',g('ct_h2','tu hotel'));
+  sv('cfg-ct-desc',g('ct_desc','¿Querés una colaboración, que maneje tus redes o hacerme un Mystery Guest?'));
+  buildContactosEditor();
+  sv('cfg-form-opts',g('form_opts',['Colaboración / Canje para mi hotel','Manejo de redes sociales','Mystery Guest / Auditoría','Producción de contenido','Consulta general']).join('\n'));
+  sv('cfg-form-nota',g('form_nota','* Respondo en menos de 24hs.')); sv('cfg-form-btn',g('form_btn','Enviar ✦'));
+  sv('cfg-form-action',g('form_action','')); sv('cfg-form-success',g('form_success','¡Mensaje enviado! Te respondo pronto ✦'));
+  // Global
+  if(g('color_red')) sv('cfg-color-red',g('color_red'));
+  if(g('color_rose')) sv('cfg-color-rose',g('color_rose'));
+  if(g('color_gold')) sv('cfg-color-gold',g('color_gold'));
+  sv('cfg-footer-l',g('footer_l','© 2025 telo.recomiendoo · Gianna Staricco'));
+  sv('cfg-footer-r',g('footer_r','Hotel Content Creator · Buenos Aires ✦'));
+}
+
+// ═══════════════════════════════════════════════════
+// REPEATABLE EDITORS
+// ═══════════════════════════════════════════════════
+function buildDatosEditor() {
+  const datos = g('datos_personales',[{icon:'🎓',title:'Formación',sub:'Lic. en Hotelería · Univ. Belgrano'},{icon:'📍',title:'Zona de acción',sub:'Buenos Aires · GBA · Zona Oeste'},{icon:'🎵',title:'TikTok',sub:'@telo.recomiendoo · 55K seguidores'},{icon:'📷',title:'Instagram',sub:'@telo.recomiendoo · en crecimiento'}]);
+  document.getElementById('datosEditor').innerHTML = datos.map((d,i)=>makeDatoRow(d,i)).join('');
+}
+function makeDatoRow(d={},i=0) {
+  return `<div class="rep-item dato-row" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem">
+      <input type="text" class="dr-icon fg-admin" value="${d.icon||''}" placeholder="🏨" style="width:48px;text-align:center;padding:.4rem;background:var(--bg);border:1px solid var(--border2);color:var(--text);font-size:1rem"/>
+      <input type="text" class="dr-title fg-admin" value="${d.title||''}" placeholder="Título" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem"/>
+      <button class="rep-btn rep-del" onclick="this.closest('.dato-row').remove()" style="padding:.3rem .6rem">✕</button>
+    </div>
+    <input type="text" class="dr-sub fg-admin" value="${d.sub||''}" placeholder="Subtítulo / descripción" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem;width:100%"/>
+  </div>`;
+}
+function addDatoRow() { document.getElementById('datosEditor').insertAdjacentHTML('beforeend',makeDatoRow()); }
+
+function buildStepsEditor() {
+  const steps = g('steps',[{title:'Me escribís',desc:'Contame sobre tu hotel.'},{title:'Coordinamos la visita',desc:'Elegimos una fecha.'},{title:'Creo el contenido',desc:'Filmo, edito y publico.'},{title:'Medimos resultados',desc:'Comparto métricas.'}]);
+  document.getElementById('stepsEditor').innerHTML = steps.map(s=>makeStepRow(s)).join('');
+}
+function makeStepRow(s={}) {
+  return `<div class="rep-item step-row" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;align-items:center">
+      <input type="text" class="sr-title fg-admin" value="${s.title||''}" placeholder="Título del paso" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem"/>
+      <button class="rep-btn rep-del" onclick="this.closest('.step-row').remove()">✕</button>
+    </div>
+    <input type="text" class="sr-desc fg-admin" value="${s.desc||''}" placeholder="Descripción" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem;width:100%"/>
+  </div>`;
+}
+function addStepRow() { document.getElementById('stepsEditor').insertAdjacentHTML('beforeend',makeStepRow()); }
+
+function buildTestimEditor() {
+  const ts = g('testimonios',[{txt:'"El reel fue lo mejor del año."',auth:'Hotel Kingdom · Castelar'},{txt:'"Profesional y el contenido quedó espectacular."',auth:'Torres del Lago'},{txt:'"Nos trajo reservas concretas."',auth:'Hotel Look'},{txt:'"Super orgánico y auténtico."',auth:'Hotel Carabobo'}]);
+  document.getElementById('testimEditor').innerHTML = ts.map(t=>makeTestimRow(t)).join('');
+}
+function makeTestimRow(t={}) {
+  return `<div class="rep-item testim-row" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;align-items:flex-start">
+      <textarea class="tr-txt fg-admin" placeholder="Texto del testimonio" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem;resize:vertical;min-height:50px">${t.txt||''}</textarea>
+      <button class="rep-btn rep-del" onclick="this.closest('.testim-row').remove()" style="flex-shrink:0">✕</button>
+    </div>
+    <input type="text" class="tr-auth fg-admin" value="${t.auth||''}" placeholder="Autor / Hotel · Zona" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem;width:100%"/>
+  </div>`;
+}
+function addTestimRow() { document.getElementById('testimEditor').insertAdjacentHTML('beforeend',makeTestimRow()); }
+
+function buildMgItemsEditor() {
+  const items = g('mg_items',[{icon:'📋',title:'Informe detallado',desc:'PDF completo con evaluación.'},{icon:'🎥',title:'Registro audiovisual',desc:'Video del recorrido (opcional).'},{icon:'📊',title:'Plan de mejora',desc:'Tres acciones concretas.'},{icon:'🔄',title:'Seguimiento',desc:'Reunión de 30 minutos.'}]);
+  document.getElementById('mgItemsEditor').innerHTML = items.map(i=>makeMgItemRow(i)).join('');
+}
+function makeMgItemRow(i={}) {
+  return `<div class="rep-item mgitem-row" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;align-items:center">
+      <input type="text" class="mi-icon" value="${i.icon||''}" placeholder="📋" style="width:48px;text-align:center;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem;font-size:1rem"/>
+      <input type="text" class="mi-title fg-admin" value="${i.title||''}" placeholder="Título" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem"/>
+      <button class="rep-btn rep-del" onclick="this.closest('.mgitem-row').remove()">✕</button>
+    </div>
+    <input type="text" class="mi-desc fg-admin" value="${i.desc||''}" placeholder="Descripción" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.4rem .6rem;font-size:.78rem;width:100%"/>
+  </div>`;
+}
+function addMgItemRow() { document.getElementById('mgItemsEditor').insertAdjacentHTML('beforeend',makeMgItemRow()); }
+
+function buildFeedsEditor() {
+  const feeds = g('feeds',[{avatar:'🌙',handle:'@hoteloscuro',tipo:'Estilo: Dark & Sensual',style:'dark',alcance:'42K',eng:'9.1%',cells:['Suite','Detalles','Jacuzzi','Lobby','Noche','Vista','Amenities']},{avatar:'🍂',handle:'@hotelcalido',tipo:'Estilo: Cálido & Romántico',style:'warm',alcance:'31K',eng:'8.4%',cells:['Desayuno','Suite','Galería','Lobby','Terraza','Deco','Pool']},{avatar:'✨',handle:'@hotelmoderno',tipo:'Estilo: Moderno & Limpio',style:'modern',alcance:'35K',eng:'7.8%',cells:['Lobby','Habitación','Detalles','Vista','Pool','Amenities','Deco']}]);
+  document.getElementById('feedsEditor').innerHTML = feeds.map((f,i)=>`
+    <div class="rep-item feed-row" style="flex-direction:column;align-items:stretch;margin-bottom:.5rem">
+      <div style="font-size:.62rem;color:var(--rose);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem">Feed ${i+1}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem;margin-bottom:.4rem">
+        <input type="text" class="fr-avatar" value="${f.avatar}" placeholder="🌙" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.85rem;text-align:center"/>
+        <input type="text" class="fr-handle" value="${f.handle}" placeholder="@handle" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.75rem"/>
+        <input type="text" class="fr-tipo" value="${f.tipo}" placeholder="Estilo: Dark" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.75rem"/>
+        <select class="fr-style" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.75rem"><option value="dark" ${f.style==='dark'?'selected':''}>Dark</option><option value="warm" ${f.style==='warm'?'selected':''}>Warm</option><option value="modern" ${f.style==='modern'?'selected':''}>Modern</option></select>
+        <input type="text" class="fr-alcance" value="${f.alcance}" placeholder="42K" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.75rem"/>
+        <input type="text" class="fr-eng" value="${f.eng}" placeholder="9.1%" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:.75rem"/>
+      </div>
+      <input type="text" class="fr-cells" value="${f.cells.join(', ')}" placeholder="Suite, Detalles, Jacuzzi, ..." style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem .6rem;font-size:.75rem;width:100%"/>
+      <div style="font-size:.58rem;color:var(--muted);margin-top:.2rem">Labels de las 9 celdas (separados por coma)</div>
+    </div>`).join('');
+}
+
+function buildContactosEditor() {
+  const contactos = g('contactos',[{icon:'📷',title:'Instagram',desc:'@telo.recomiendoo — DM abierto',url:'https://instagram.com/telo.recomiendoo'},{icon:'💬',title:'WhatsApp',desc:'11 5325-5461',url:'https://wa.me/5491153255461'},{icon:'🎵',title:'TikTok',desc:'@telo.recomiendoo · 55K seguidores',url:'https://www.tiktok.com/@telo.recomiendoo'},{icon:'📧',title:'Email',desc:'giannastaricco@yahoo.com.ar',url:'mailto:giannastaricco@yahoo.com.ar'}]);
+  document.getElementById('contactosEditor').innerHTML = contactos.map(c=>makeContactoRow(c)).join('');
+}
+function makeContactoRow(c={}) {
+  return `<div class="rep-item contacto-row" style="flex-direction:column;align-items:stretch">
+    <div style="display:flex;gap:.5rem;margin-bottom:.4rem;align-items:center">
+      <input type="text" class="cr-icon" value="${c.icon||''}" placeholder="📷" style="width:44px;text-align:center;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem;font-size:1rem"/>
+      <input type="text" class="cr-title" value="${c.title||''}" placeholder="Canal" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem .6rem;font-size:.78rem"/>
+      <button class="rep-btn rep-del" onclick="this.closest('.contacto-row').remove()">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.4rem">
+      <input type="text" class="cr-desc" value="${c.desc||''}" placeholder="@usuario / teléfono" style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem .6rem;font-size:.78rem"/>
+      <input type="text" class="cr-url" value="${c.url||''}" placeholder="https://..." style="background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem .6rem;font-size:.78rem"/>
+    </div>
+  </div>`;
+}
+function addContactoRow() { document.getElementById('contactosEditor').insertAdjacentHTML('beforeend',makeContactoRow()); }
+
+// ═══════════════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════════════
+function v(id) { const el=document.getElementById(id); return el?el.value:''; }
+function sv(id, val) { const el=document.getElementById(id); if(el) el.value=val!==undefined&&val!==null?val:''; }
+function toast(msg, type) { const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show '+(type||''); setTimeout(()=>t.className='toast',2800); }
+function togSwitch(togId, hidId) { const t=document.getElementById(togId), h=document.getElementById(hidId); const nv=h.value!=='true'; t.classList.toggle('on',nv); h.value=String(nv); }
+function togSet(togId, hidId, val) { document.getElementById(togId)?.classList.toggle('on',val); const h=document.getElementById(hidId); if(h) h.value=String(val); }
+function previewImg(input, previewId, urlId) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => { const img=document.getElementById(previewId); img.src=e.target.result; img.style.display='block'; document.getElementById(urlId).value=''; };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// ═══════════════════════════════════════════════════
+// GALLERY NAVIGATION (public cards)
+// ═══════════════════════════════════════════════════
+function galleryGoTo(uid, idx) {
+  const wrap = document.getElementById(uid);
+  if (!wrap) return;
+  const len = parseInt(wrap.dataset.len)||1;
+  idx = Math.max(0, Math.min(len-1, idx));
+  wrap.dataset.idx = idx;
+  const gallery = wrap.querySelector('.hotel-gallery');
+  if (gallery) gallery.style.transform = `translateX(-${idx*100}%)`;
+  wrap.querySelectorAll('.gallery-dot').forEach((d,i)=>d.classList.toggle('active',i===idx));
+}
+function galleryNext(uid) {
+  const wrap = document.getElementById(uid);
+  if (!wrap) return;
+  const len = parseInt(wrap.dataset.len)||1;
+  galleryGoTo(uid, (parseInt(wrap.dataset.idx||0)+1)%len);
+}
+function galleryPrev(uid) {
+  const wrap = document.getElementById(uid);
+  if (!wrap) return;
+  const len = parseInt(wrap.dataset.len)||1;
+  galleryGoTo(uid, (parseInt(wrap.dataset.idx||0)-1+len)%len);
+}
+
+// ═══════════════════════════════════════════════════
+// TABS MANAGER (drag & drop + add/delete)
+// ═══════════════════════════════════════════════════
+function fillTabsEditor() {
+  const tabNames = g('tab_names', TAB_DEFAULT_LABELS);
+  const tabVisible = g('tab_visible', {});
+  const customTabs = g('custom_tabs',[]);
+  const allIds = getAllTabIds();
+  const editor = document.getElementById('tabsEditor');
+  editor.innerHTML = allIds.map(id => {
+    const isBuiltin = PANEL_IDS.includes(id);
+    const label = tabNames[id] || TAB_DEFAULT_LABELS[id] || id;
+    const vis = tabVisible[id] !== false;
+    return `<div class="tab-manage-row" data-tabid="${id}" draggable="true" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondragleave="dragLeave(event)" ondrop="dropRow(event)">
+      <div class="tab-drag-handle">⠿</div>
+      <div class="tab-manage-id">${isBuiltin?'built-in':'custom'}</div>
+      <input type="text" class="tab-manage-name" value="${label}" placeholder="${id}" style="flex:1;background:var(--bg);border:1px solid var(--border2);color:var(--text);padding:.35rem .6rem;font-size:.78rem;outline:none"/>
+      <div class="tab-manage-actions">
+        <label style="display:flex;align-items:center;gap:.35rem;font-size:.62rem;color:var(--muted);cursor:pointer"><input type="checkbox" class="tab-manage-vis" ${vis?'checked':''}/> visible</label>
+        <button class="tab-del-btn" onclick="deleteTab('${id}',${isBuiltin})">${isBuiltin?'Ocultar':'Eliminar'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function addCustomTab() {
+  const input = document.getElementById('newTabLabel');
+  const label = input.value.trim();
+  if (!label) return toast('Escribí un nombre para la solapa','err');
+  const id = 'custom_'+label.toLowerCase().replace(/[^a-z0-9]/g,'_')+'_'+Date.now();
+  const customTabs = g('custom_tabs',[]);
+  customTabs.push({id, label, content:'<p>Contenido de la solapa ' + label + '. Podés editar esto desde el código o futura versión del editor.</p>'});
+  CFG['custom_tabs'] = customTabs;
+  const order = g('tab_order',[]);
+  order.push(id);
+  CFG['tab_order'] = order;
+  input.value = '';
+  fillTabsEditor();
+  toast('Solapa "'+label+'" agregada. Guardá para aplicar ✦','ok');
+}
+
+function deleteTab(id, isBuiltin) {
+  if (isBuiltin) {
+    // Hide builtin: mark not visible
+    const tabVisible = g('tab_visible',{});
+    tabVisible[id] = false;
+    CFG['tab_visible'] = tabVisible;
+    fillTabsEditor();
+    toast('Solapa ocultada. Guardá para aplicar.','ok');
+  } else {
+    if (!confirm('¿Eliminar la solapa personalizada "'+id+'"?')) return;
+    let customTabs = g('custom_tabs',[]);
+    customTabs = customTabs.filter(t=>t.id!==id);
+    CFG['custom_tabs'] = customTabs;
+    let order = g('tab_order',[]);
+    order = order.filter(i=>i!==id);
+    CFG['tab_order'] = order;
+    fillTabsEditor();
+    toast('Solapa eliminada. Guardá para aplicar.','ok');
+  }
+}
+
+// Drag & drop helpers for tab rows
+let _dragSrc = null;
+function dragStart(e) { _dragSrc=e.currentTarget; e.currentTarget.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; }
+function dragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect='move'; if(e.currentTarget!==_dragSrc) e.currentTarget.classList.add('drag-over'); }
+function dragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function dropRow(e) {
+  e.preventDefault();
+  const target = e.currentTarget;
+  target.classList.remove('drag-over');
+  if (!_dragSrc || _dragSrc===target) return;
+  const parent = target.parentNode;
+  const kids = [...parent.children];
+  const srcIdx = kids.indexOf(_dragSrc);
+  const tgtIdx = kids.indexOf(target);
+  if (srcIdx < tgtIdx) parent.insertBefore(_dragSrc, target.nextSibling);
+  else parent.insertBefore(_dragSrc, target);
+  _dragSrc.classList.remove('dragging');
+  _dragSrc = null;
+}
+
+// ═══════════════════════════════════════════════════
+// COLOR PALETTES
+// ═══════════════════════════════════════════════════
+function applyPalette(red, rose, gold) {
+  const r = document.getElementById('cfg-color-red');
+  const ro = document.getElementById('cfg-color-rose');
+  const go = document.getElementById('cfg-color-gold');
+  if (r) r.value = red;
+  if (ro) ro.value = rose;
+  if (go) go.value = gold;
+  updateColorPreview();
+}
+function updateColorPreview() {
+  const red = document.getElementById('cfg-color-red')?.value || '#b8092a';
+  const rose = document.getElementById('cfg-color-rose')?.value || '#d63a62';
+  const gold = document.getElementById('cfg-color-gold')?.value || '#c9a050';
+  const btn = document.getElementById('lp-btn');
+  const txt = document.getElementById('lp-text');
+  const gld = document.getElementById('lp-gold');
+  const c1 = document.getElementById('lp-c1');
+  const c2 = document.getElementById('lp-c2');
+  const c3 = document.getElementById('lp-c3');
+  if (btn) { btn.style.background=red; btn.style.color='#fff'; }
+  if (txt) { txt.style.color=rose; }
+  if (gld) { gld.style.color=gold; }
+  if (c1) c1.style.background=red;
+  if (c2) c2.style.background=rose;
+  if (c3) c3.style.background=gold;
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+(async function init() {
+  await loadAllConfig();
+  renderAll();
+  showTab('inicio');
+})();
+</script>
+</body>
+</html>
